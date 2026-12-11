@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff8ee,#1d1712);--card:light-dark(#ffffff,#2a221b);--ink:light-dark(#2b2118,#f6ece0);--sub:light-dark(#6e5f52,#c9b8a6);
@@ -56,11 +56,15 @@ footer{padding:18px 0 36px;color:var(--sub);font-size:13px}
 .filters{padding:14px 0 0}
 .filters p{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.row button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,30,10,.1);cursor:pointer}
+.row button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,30,10,.1);cursor:pointer}
 .row button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .row button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .none{display:none;margin:16px 0;padding:18px;border-radius:20px;background:var(--card);text-align:center;color:var(--sub)}
 [hidden]{display:none!important}
+.local-row{margin:0 0 10px}
+.local-row label{display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.local-row select{display:block;width:100%;min-height:44px;padding:6px 12px;font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:0;border-radius:12px;box-shadow:0 1px 3px rgba(60,30,10,.12)}
+.local-row select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -79,73 +83,133 @@ footer{padding:18px 0 36px;color:var(--sub);font-size:13px}
 <nav aria-label="日程で探す"><div class="w"><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#later">来週以降</a></div></nav>
 
 <main class="w">
-<div class="filters" aria-label="しぼりこみ">
-<p>地域</p><div class="row" id="area"><button type="button" aria-pressed="true" data-v="">すべて</button><button type="button" aria-pressed="false" data-v="宮城">宮城</button><button type="button" aria-pressed="false" data-v="福島">福島</button><button type="button" aria-pressed="false" data-v="山形">山形</button><button type="button" aria-pressed="false" data-v="岩手">岩手</button></div>
-<p>条件（選んだものをすべて満たす）</p><div class="row" id="cond"><button type="button" aria-pressed="false" data-v="in">屋内</button><button type="button" aria-pressed="false" data-v="free">無料あり</button><button type="button" aria-pressed="false" data-v="noresv">予約不要</button></div>
+<div class="filters" id="filters" hidden>
+<p id="area-label">都道府県</p><div class="row" id="area" role="group" aria-labelledby="area-label"><button type="button" aria-pressed="true" data-v="">すべて</button><button type="button" aria-pressed="false" data-v="宮城">宮城</button><button type="button" aria-pressed="false" data-v="福島">福島</button><button type="button" aria-pressed="false" data-v="山形">山形</button><button type="button" aria-pressed="false" data-v="岩手">岩手</button></div>
+<div class="local-row" id="local-row" hidden><label for="locality">市町村・区</label><select id="locality"></select></div>
+<p id="cond-label">条件（選んだものをすべて満たす）</p><div class="row" id="cond" role="group" aria-labelledby="cond-label"><button type="button" aria-pressed="false" data-v="in">屋内</button><button type="button" aria-pressed="false" data-v="free">無料あり</button><button type="button" aria-pressed="false" data-v="noresv">予約不要</button></div>
+<p id="filter-status" role="status"></p>
 </div>
-<p class="none" id="none">条件に合うイベントがありません。しぼりこみを外してみてください。</p>
 <section id="sat"><h2><b>12</b>土曜日<span>2件</span></h2>
-<article data-area="宮城"><p class="t">12:00〜14:00</p><h3>落ち葉プール</h3><p class="p">仙台市若林区・せんだい農業園芸センター</p>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 若林区" data-order="0"><p class="t">12:00〜14:00</p><h3>落ち葉プール</h3><p class="p">仙台市若林区・せんだい農業園芸センター</p>
 <ul class="tags"><li class="out">屋外</li><li class="free">無料</li><li>予約不要</li><li>小3以下</li></ul>
 <p class="d">天候で変更の場合あり。午前の宝探しは別企画で、9:30から先着整理券。</p>
-<a class="go" href="https://www.sendai-nogyo-engei-center.jp/event/entry/600/" target="_blank" rel="noopener">主催者の案内を見る</a></article>
-<article data-area="宮城"><p class="t">16:30〜17:15予定</p><h3>クリスマス点灯式</h3><p class="p">名取市・愛島公民館ホール集合</p>
+<a class="go" href="https://www.sendai-nogyo-engei-center.jp/event/entry/600/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="2"><p class="t">16:30〜17:15予定</p><h3>クリスマス点灯式</h3><p class="p">名取市・愛島公民館ホール集合</p>
 <ul class="tags"><li class="in">屋内集合</li><li>予約不要</li></ul>
 <p class="d">パネルシアター、チャイム演奏、サンタも登場。焼き芋（無料）は先着100個、16:15から整理券。料金・年齢条件は案内に記載なし。</p>
-<a class="go" href="https://www.city.natori.miyagi.jp/site/medeshima-kouminkan/47938.html" target="_blank" rel="noopener">名取市の案内を見る</a></article>
+<a class="go" href="https://www.city.natori.miyagi.jp/site/medeshima-kouminkan/47938.html" target="_blank" rel="noopener noreferrer">名取市の案内を見る</a></article>
 </section>
 
 <section id="sun"><h2><b>13</b>日曜日<span>3件</span></h2>
-<article data-area="福島"><p class="t">10:00〜15:30</p><h3>巨大段ボール迷路</h3><p class="p">福島県新地町・わくわくランド</p>
+<article data-area="福島" data-city="新地町" data-locality="新地町" data-order="4"><p class="t">10:00〜15:30</p><h3>巨大段ボール迷路</h3><p class="p">福島県新地町・わくわくランド</p>
 <ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>年齢制限なし</li></ul>
 <p class="d">ふれあい動物園も全年齢（12:00〜13:00休止、混雑時は整理券）。クレープ・松ぼっくり工作は3歳以上、クレープは要予約。料金はチラシに記載なし。</p>
-<a class="go" href="https://www.somakyoka.co.jp/assets/doc/3-2_20261213.pdf" target="_blank" rel="noopener">公式チラシを見る</a></article>
-<article data-area="山形"><p class="t">10:30〜12:00<small style="font-size:14px">（10:00開場）</small></p><h3>人形劇・紙芝居・手遊び</h3><p class="p">山形県高畠町・浜田広介記念館</p>
+<a class="go" href="https://www.somakyoka.co.jp/assets/doc/3-2_20261213.pdf" target="_blank" rel="noopener noreferrer">公式チラシを見る</a></article>
+<article data-area="山形" data-city="高畠町" data-locality="高畠町" data-order="5"><p class="t">10:30〜12:00<small style="font-size:14px">（10:00開場）</small></p><h3>人形劇・紙芝居・手遊び</h3><p class="p">山形県高畠町・浜田広介記念館</p>
 <ul class="tags"><li class="in">屋内</li><li>大人500円</li><li class="free">幼児無料</li></ul>
 <p class="d">予約の要否は案内に記載なし。</p>
-<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=6" target="_blank" rel="noopener">山形県の案内を見る</a></article>
-<article data-area="宮城"><p class="t">14:00〜 約40分</p><h3>トムとジェリー上映</h3><p class="p">名取市・名取市図書館</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=6" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="2"><p class="t">14:00〜 約40分</p><h3>トムとジェリー上映</h3><p class="p">名取市・名取市図書館</p>
 <ul class="tags"><li class="in">屋内</li><li>申込不要</li><li>途中退席OK</li></ul>
 <p class="d">対象年齢と料金は案内に記載なし。</p>
-<a class="go" href="https://lib.city.natori.miyagi.jp/web/event/4503" target="_blank" rel="noopener">図書館の案内を見る</a></article>
+<a class="go" href="https://lib.city.natori.miyagi.jp/web/event/4503" target="_blank" rel="noopener noreferrer">図書館の案内を見る</a></article>
 </section>
 
 <section id="later"><h2>来週以降<span>申込締切に注意</span></h2>
-<article data-area="岩手"><p class="t">12/18（金）10:00〜11:00</p><h3>親子クリスマスリトミック</h3><p class="p">奥州市水沢・駒形こどもの杜</p>
+<article data-area="岩手" data-city="奥州市" data-locality="奥州市" data-order="6"><p class="t">12/18（金）10:00〜11:00</p><h3>親子クリスマスリトミック</h3><p class="p">奥州市水沢・駒形こどもの杜</p>
 <ul class="tags"><li class="due">12/15（火）締切</li><li>電話予約</li><li>先着6組</li></ul>
 <p class="d">料金、詳しい年齢条件、空きは未確認。</p>
-<a class="go" href="https://www.city.oshu.iwate.jp/material/files/group/65/omoteR0812.pdf" target="_blank" rel="noopener">奥州市の案内を見る</a></article>
-<article data-area="宮城"><p class="t">12/19（土）13:00〜14:00</p><h3>おもちゃ病院</h3><p class="p">仙台市太白区・のびすく長町南</p>
+<a class="go" href="https://www.city.oshu.iwate.jp/material/files/group/65/omoteR0812.pdf" target="_blank" rel="noopener noreferrer">奥州市の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1"><p class="t">12/19（土）13:00〜14:00</p><h3>おもちゃ病院</h3><p class="p">仙台市太白区・のびすく長町南</p>
 <ul class="tags"><li class="due">12/12（土）から申込</li><li class="in">屋内</li><li>先着12組</li></ul>
 <p class="d">乳幼児親子向け。修理費用は案内に記載なし。</p>
-<a class="go" href="https://nobisuku-sendai.jp/event-nagamachi/p-event.cgi?month=12&amp;year=2026" target="_blank" rel="noopener">のびすくの案内を見る</a></article>
-<article data-area="福島"><p class="t">12/20（日）10:30〜11:45</p><h3>こむこむサンタ</h3><p class="p">福島市・こむこむ館</p>
+<a class="go" href="https://nobisuku-sendai.jp/event-nagamachi/p-event.cgi?month=12&amp;year=2026" target="_blank" rel="noopener noreferrer">のびすくの案内を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="3"><p class="t">12/20（日）10:30〜11:45</p><h3>こむこむサンタ</h3><p class="p">福島市・こむこむ館</p>
 <ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li><li>小学生以下</li></ul>
 <p class="d">絵を描いてツリーに飾ります。当日10:00から先着約30人に整理券。</p>
-<a class="go" href="https://www.f-shinkoukousha.or.jp/comcom/events/8063/" target="_blank" rel="noopener">こむこむ館の案内を見る</a></article>
-<article data-area="宮城"><p class="t">1/10（日）・1/17（日）13:30〜14:00</p><h3>対州馬のお手入れ見学</h3><p class="p">仙台市太白区・八木山動物公園</p>
+<a class="go" href="https://www.f-shinkoukousha.or.jp/comcom/events/8063/" target="_blank" rel="noopener noreferrer">こむこむ館の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1"><p class="t">1/10（日）・1/17（日）13:30〜14:00</p><h3>対州馬のお手入れ見学</h3><p class="p">仙台市太白区・八木山動物公園</p>
 <ul class="tags"><li class="due">12/17（木）締切・抽選</li><li class="free">参加無料</li></ul>
 <p class="d">入園は大人480円、未就学児無料。最低年齢、ベビーカー可否、屋内外は案内に記載なし。</p>
-<a class="go" href="https://www.city.sendai.jp/zoo/event/202701_uragawa.html" target="_blank" rel="noopener">動物公園の案内を見る</a></article>
+<a class="go" href="https://www.city.sendai.jp/zoo/event/202701_uragawa.html" target="_blank" rel="noopener noreferrer">動物公園の案内を見る</a></article>
 </section>
 </main>
 <footer class="w">時間・空き状況は変わることがあります。出かける前・申し込む前に、各イベントの公式案内を確認してください。</footer>
 <script>
-{
-const arts=[...document.querySelectorAll('article')];
-for(const a of arts){const t=[...a.querySelectorAll('.tags li')];const c=[];
-if(t.some(l=>l.classList.contains('in')))c.push('in');
-if(t.some(l=>l.classList.contains('free')))c.push('free');
-if(t.some(l=>/予約不要|申込不要/.test(l.textContent)))c.push('noresv');
-a.dataset.cond=c.join(' ')}
-let area='';const cond=new Set();
-function apply(){let shown=0;
-for(const a of arts){const ok=(!area||a.dataset.area===area)&&[...cond].every(c=>a.dataset.cond.split(' ').includes(c));a.hidden=!ok;if(ok)shown++}
-for(const s of document.querySelectorAll('main section')){const n=s.querySelectorAll('article:not([hidden])').length;s.hidden=!n;const sp=s.querySelector('h2 span');if(sp&&s.id!=='later')sp.textContent=n+'件';const l=document.querySelector('nav a[href="#'+s.id+'"]');if(l)l.hidden=!n}
-document.getElementById('none').style.display=shown?'none':'block'}
-document.getElementById('area').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.v;for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);apply()});
-document.getElementById('cond').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;cond.has(v)?cond.delete(v):cond.add(v);b.setAttribute('aria-pressed',cond.has(v));apply()});
-}
+(() => {
+  const filters = document.getElementById('filters');
+  const locality = document.getElementById('locality');
+  const localRow = document.getElementById('local-row');
+  const status = document.getElementById('filter-status');
+  const areaButtons = [...filters.querySelectorAll('#area button')];
+  const conditionButtons = [...filters.querySelectorAll('#cond button')];
+  const nav = document.querySelector('nav');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = [...document.querySelectorAll('main section')].map(section => ({
+    section,
+    count: section.id === 'later' ? null : section.querySelector('h2 span'),
+    link: links.find(link => link.getAttribute('href') === '#' + section.id),
+    cards: [...section.querySelectorAll('article')].map(card => {
+      const tags = [...card.querySelectorAll('.tags li')];
+      return {card, ...card.dataset, flags: {
+        in: tags.some(tag => tag.classList.contains('in') && tag.textContent.trim() === '屋内'),
+        free: tags.some(tag => tag.classList.contains('free')),
+        noresv: tags.some(tag => /^(予約不要|申込不要)$/.test(tag.textContent.trim()))
+      }};
+    })
+  }));
+  let prefecture = '';
+  const conditions = new Set();
+  function refreshLocalities() {
+    locality.replaceChildren(new Option('すべての市町村・区', ''));
+    const items = sections.flatMap(entry => entry.cards).filter(item => item.area === prefecture);
+    const names = new Map(items.map(item => [item.locality, Number(item.order)]));
+    if (items.some(item => item.city === '仙台市')) locality.add(new Option('仙台市（全区）', 'city:仙台市'));
+    const namesInOrder = [...names].sort((a,b) => a[1] - b[1] || a[0].localeCompare(b[0], 'ja'));
+    namesInOrder.forEach(([name]) => locality.add(new Option(name, 'local:' + name)));
+    locality.value = '';
+    localRow.hidden = !prefecture || !items.length;
+  }
+  function apply() {
+    const selected = locality.value;
+    let total = 0;
+    for (const {section, count, link, cards} of sections) {
+      let shown = 0;
+      for (const item of cards) {
+        const ok = (!prefecture || item.area === prefecture)
+          && (!selected || selected === 'city:' + item.city || selected === 'local:' + item.locality)
+          && [...conditions].every(key => item.flags[key]);
+        item.card.hidden = !ok;
+        if (ok) shown++;
+      }
+      section.hidden = shown === 0;
+      if (count) count.textContent = shown + '件';
+      if (link) link.hidden = shown === 0;
+      total += shown;
+    }
+    nav.hidden = total === 0;
+    status.textContent = total ? total + '件を表示' : '条件に合うイベントがありません。しぼりこみを外してみてください。';
+  }
+  for (const button of areaButtons) button.addEventListener('click', () => {
+    if (prefecture !== button.dataset.v) {
+      prefecture = button.dataset.v;
+      refreshLocalities();
+    }
+    areaButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    apply();
+  });
+  locality.addEventListener('change', apply);
+  for (const button of conditionButtons) button.addEventListener('click', () => {
+    const key = button.dataset.v;
+    if (conditions.has(key)) conditions.delete(key); else conditions.add(key);
+    button.setAttribute('aria-pressed', String(conditions.has(key)));
+    apply();
+  });
+  refreshLocalities();
+  apply();
+  filters.hidden = false;
+})();
 </script>
 </body>
 </html>
+
