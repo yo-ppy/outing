@@ -65,6 +65,10 @@ footer{padding:18px 0 36px;color:var(--sub);font-size:13px}
 .local-row label{display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
 .local-row select{display:block;width:100%;min-height:44px;padding:6px 12px;font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:0;border-radius:12px;box-shadow:0 1px 3px rgba(60,30,10,.12)}
 .local-row select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav a[href="#nagamax"]{background:var(--warnink);color:light-dark(#fff,#1d1712)}
+#nagamax h2,#nagamax .t{color:var(--warnink)}
+#nagamax article:first-of-type{background:light-dark(#fff3e4,#39291e)}
+#nagamax .feature-intro{margin:0 0 12px;color:var(--sub);font-size:14px}
 </style>
 </head>
 <body>
@@ -80,7 +84,7 @@ footer{padding:18px 0 36px;color:var(--sub);font-size:13px}
 <svg viewBox="0 0 260 120" aria-hidden="true"><circle cx="200" cy="34" r="22" fill="#ffd24a"/><path d="M0 120 C40 70 90 70 130 96 C170 66 220 64 260 92 V120Z" fill="#ffb08f"/><path d="M60 120 C100 88 150 90 190 108 C215 96 240 96 260 104 V120Z" fill="#ffe1d3"/></svg>
 </header>
 
-<nav aria-label="日程で探す"><div class="w"><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#later">来週以降</a></div></nav>
+<nav aria-label="日程で探す"><div class="w"><a href="#nagamax">特集</a><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#later">来週以降</a></div></nav>
 
 <main class="w">
 <div class="filters" id="filters" hidden>
@@ -89,6 +93,34 @@ footer{padding:18px 0 36px;color:var(--sub);font-size:13px}
 <p id="cond-label">条件（選んだものをすべて満たす）</p><div class="row" id="cond" role="group" aria-labelledby="cond-label"><button type="button" aria-pressed="false" data-v="in">屋内</button><button type="button" aria-pressed="false" data-v="free">無料あり</button><button type="button" aria-pressed="false" data-v="noresv">予約不要</button></div>
 <p id="filter-status" role="status"></p>
 </div>
+<section id="nagamax" aria-labelledby="nagamax-title">
+<h2 id="nagamax-title">ナガマックス特集<span>3件</span></h2>
+<p class="feature-intro">長町のご当地ヒーローに会える3つの予定。親子体操は申込締切が先に来ます。</p>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1">
+<p class="t">2027/1/23（土）10:00〜12:00予定</p>
+<h3>親子体操＆ヒーローショー</h3>
+<p class="p">仙台市太白区・長町小学校 体育館</p>
+<ul class="tags"><li class="in">屋内</li><li class="due">親子体操は12/13（日）締切</li><li>ショーは予約不要</li></ul>
+<p class="d">体操は未就学児〜小学校低学年の親子40組（抽選）。ショーだけなら予約不要で10:50入場、11:00開演、11:30からハイタッチ・撮影会。料金と体操の最低年齢は案内に記載なし。</p>
+<a class="go" href="https://www.nagamax.jp/news/Qqu_GrcQ" target="_blank" rel="noopener noreferrer">公式案内・申込を見る</a>
+</article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1">
+<p class="t">12/19（土）11:00・13:00・15:00</p>
+<h3>ナガマックスのお菓子配布</h3>
+<p class="p">仙台市太白区・ザ・モール仙台長町</p>
+<ul class="tags"><li class="in">屋内</li><li>お菓子配布</li></ul>
+<p class="d">ナガマックスが登場するお菓子配布で、ヒーローショーではありません。館内の集合場所、料金・予約・年齢条件は公式案内に記載なし。</p>
+<a class="go" href="https://www.nagamax.jp/news/auJZNT-I" target="_blank" rel="noopener noreferrer">ナガマックスの公式案内を見る</a>
+</article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 泉区" data-order="1.5">
+<p class="t">12/20（日）10:30〜14:30</p>
+<h3>防災・減災タイム：体操＆工作</h3>
+<p class="p">仙台市泉区・ブランチ仙台WEST 1F まちづくりスポット仙台</p>
+<ul class="tags"><li class="in">屋内</li><li>申込不要</li></ul>
+<p class="d">ナガマックスと体操、新聞紙でスリッパ作り。表示時間はイベント全体です。ナガマックスの出演時刻、料金・対象年齢は案内に記載なし。</p>
+<a class="go" href="https://www.miyagi.coop/members/sanka/detail.php?p=849" target="_blank" rel="noopener noreferrer">みやぎ生協の案内を見る</a>
+</article>
+</section>
 <section id="sat"><h2><b>12</b>土曜日<span>2件</span></h2>
 <article data-area="宮城" data-city="仙台市" data-locality="仙台市 若林区" data-order="0"><p class="t">12:00〜14:00</p><h3>落ち葉プール</h3><p class="p">仙台市若林区・せんだい農業園芸センター</p>
 <ul class="tags"><li class="out">屋外</li><li class="free">無料</li><li>予約不要</li><li>小3以下</li></ul>
