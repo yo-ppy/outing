@@ -69,11 +69,23 @@ nav a[href="#nagamax"]{background:var(--warnink);color:light-dark(#fff,#1d1712)}
 #nagamax h2,#nagamax .t{color:var(--warnink)}
 #nagamax article:first-of-type{background:light-dark(#fff3e4,#39291e)}
 #nagamax .feature-intro{margin:0 0 12px;color:var(--sub);font-size:14px}
+
+:root{--long:light-dark(#2e8a57,#7fd3a4)}
+nav a[href="#long"]{background:var(--long)}
+#long h2,#long .t{color:var(--long)}
+#long .feature-intro,#later .feature-intro{margin:0 0 12px;color:var(--sub);font-size:14px}
+.t small.tt{display:block;font-size:15px;font-weight:700;margin-top:2px;color:var(--ink)}
+.gh{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;font-weight:900;font-size:18px;color:var(--later)}
+.gh span{font-size:13px;color:var(--sub);font-weight:700}
+.more{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;margin:0 0 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;box-shadow:0 1px 3px rgba(60,30,10,.12);cursor:pointer}
+.more:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#filter-status{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink)}
+.date b{font-weight:900}
 </style>
 </head>
 <body>
 <header><div class="w">
-<p class="date">12月12日（土）・13日（日）</p>
+<p class="date">12月12日（土）・13日（日）｜東北6県 <b>100件</b></p>
 <h1>週末の<br>お出かけ情報</h1>
 <ul class="picks">
 <li><small>土・昼</small>落ち葉プール</li>
@@ -84,11 +96,12 @@ nav a[href="#nagamax"]{background:var(--warnink);color:light-dark(#fff,#1d1712)}
 <svg viewBox="0 0 260 120" aria-hidden="true"><circle cx="200" cy="34" r="22" fill="#ffd24a"/><path d="M0 120 C40 70 90 70 130 96 C170 66 220 64 260 92 V120Z" fill="#ffb08f"/><path d="M60 120 C100 88 150 90 190 108 C215 96 240 96 260 104 V120Z" fill="#ffe1d3"/></svg>
 </header>
 
-<nav aria-label="日程で探す"><div class="w"><a href="#nagamax">特集</a><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#later">来週以降</a></div></nav>
+<nav aria-label="日程で探す"><div class="w"><a href="#nagamax">特集</a><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#long">期間中</a><a href="#later">来週以降</a></div></nav>
 
 <main class="w">
 <div class="filters" id="filters" hidden>
-<p id="area-label">都道府県</p><div class="row" id="area" role="group" aria-labelledby="area-label"><button type="button" aria-pressed="true" data-v="">すべて</button><button type="button" aria-pressed="false" data-v="宮城">宮城</button><button type="button" aria-pressed="false" data-v="福島">福島</button><button type="button" aria-pressed="false" data-v="山形">山形</button><button type="button" aria-pressed="false" data-v="岩手">岩手</button></div>
+<p id="aud-label">だれと行く？</p><div class="row" id="aud" role="group" aria-labelledby="aud-label"><button type="button" aria-pressed="true" data-v="">すべて</button><button type="button" aria-pressed="false" data-v="kids">子ども向け</button><button type="button" aria-pressed="false" data-v="family">親子向け</button><button type="button" aria-pressed="false" data-v="couple">カップル向け</button><button type="button" aria-pressed="false" data-v="season">季節イベント</button></div>
+<p id="area-label">県</p><div class="row" id="area" role="group" aria-labelledby="area-label"><button type="button" aria-pressed="true" data-v="">すべて</button><button type="button" aria-pressed="false" data-v="宮城">宮城</button><button type="button" aria-pressed="false" data-v="福島">福島</button><button type="button" aria-pressed="false" data-v="山形">山形</button><button type="button" aria-pressed="false" data-v="岩手">岩手</button><button type="button" aria-pressed="false" data-v="秋田">秋田</button><button type="button" aria-pressed="false" data-v="青森">青森</button></div>
 <div class="local-row" id="local-row" hidden><label for="locality">市町村・区</label><select id="locality"></select></div>
 <p id="cond-label">条件（選んだものをすべて満たす）</p><div class="row" id="cond" role="group" aria-labelledby="cond-label"><button type="button" aria-pressed="false" data-v="in">屋内</button><button type="button" aria-pressed="false" data-v="free">無料あり</button><button type="button" aria-pressed="false" data-v="noresv">予約不要</button></div>
 <p id="filter-status" role="status"></p>
@@ -96,145 +109,513 @@ nav a[href="#nagamax"]{background:var(--warnink);color:light-dark(#fff,#1d1712)}
 <section id="nagamax" aria-labelledby="nagamax-title">
 <h2 id="nagamax-title">ナガマックス特集<span>3件</span></h2>
 <p class="feature-intro">長町のご当地ヒーローに会える3つの予定。親子体操は申込締切が先に来ます。</p>
-<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1">
-<p class="t">2027/1/23（土）10:00〜12:00予定</p>
-<h3>親子体操＆ヒーローショー</h3>
-<p class="p">仙台市太白区・長町小学校 体育館</p>
-<ul class="tags"><li class="in">屋内</li><li class="due">親子体操は12/13（日）締切</li><li>ショーは予約不要</li></ul>
-<p class="d">体操は未就学児〜小学校低学年の親子40組（抽選）。ショーだけなら予約不要で10:50入場、11:00開演、11:30からハイタッチ・撮影会。料金と体操の最低年齢は案内に記載なし。</p>
-<a class="go" href="https://www.nagamax.jp/news/Qqu_GrcQ" target="_blank" rel="noopener noreferrer">公式案内・申込を見る</a>
-</article>
-<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1">
-<p class="t">12/19（土）11:00・13:00・15:00</p>
-<h3>ナガマックスのお菓子配布</h3>
-<p class="p">仙台市太白区・ザ・モール仙台長町</p>
+<div class="grp"><article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids season"><p class="t">12/19（土）11:00・13:00・15:00</p><h3>ナガマックスのお菓子配布</h3><p class="p">宮城県 仙台市太白区・ザ・モール仙台長町</p>
 <ul class="tags"><li class="in">屋内</li><li>お菓子配布</li></ul>
 <p class="d">ナガマックスが登場するお菓子配布で、ヒーローショーではありません。館内の集合場所、料金・予約・年齢条件は公式案内に記載なし。</p>
-<a class="go" href="https://www.nagamax.jp/news/auJZNT-I" target="_blank" rel="noopener noreferrer">ナガマックスの公式案内を見る</a>
-</article>
-<article data-area="宮城" data-city="仙台市" data-locality="仙台市 泉区" data-order="1.5">
-<p class="t">12/20（日）10:30〜14:30</p>
-<h3>防災・減災タイム：体操＆工作</h3>
-<p class="p">仙台市泉区・ブランチ仙台WEST 1F まちづくりスポット仙台</p>
+<a class="go" href="https://www.nagamax.jp/news/auJZNT-I" target="_blank" rel="noopener noreferrer">ナガマックスの公式案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 泉区" data-order="1" data-aud="kids family"><p class="t">12/20（日）10:30〜14:30</p><h3>防災・減災タイム：体操＆工作</h3><p class="p">宮城県 仙台市泉区・ブランチ仙台WEST 1F まちづくりスポット仙台</p>
 <ul class="tags"><li class="in">屋内</li><li>申込不要</li></ul>
-<p class="d">ナガマックスと体操、新聞紙でスリッパ作り。表示時間はイベント全体です。ナガマックスの出演時刻、料金・対象年齢は案内に記載なし。</p>
-<a class="go" href="https://www.miyagi.coop/members/sanka/detail.php?p=849" target="_blank" rel="noopener noreferrer">みやぎ生協の案内を見る</a>
-</article>
+<p class="d">ナガマックスと体操、新聞紙でスリッパ作り。表示時間はイベント全体です。ナガマックスの出演時刻、料金・対象年齢は案内に記載なし。12/12時点で主催者ページを開けず、最新かは再確認できていません。</p>
+<a class="go" href="https://www.miyagi.coop/members/sanka/detail.php?p=849" target="_blank" rel="noopener noreferrer">みやぎ生協の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family"><p class="t">2027/1/23（土）10:00〜12:00予定</p><h3>親子体操＆ヒーローショー</h3><p class="p">宮城県 仙台市太白区・長町小学校 体育館</p>
+<ul class="tags"><li class="in">屋内</li><li class="due">親子体操は12/13（日）締切</li><li>ショーは予約不要</li></ul>
+<p class="d">体操は未就学児〜小学校低学年の親子40組（抽選）。ショーだけなら予約不要で10:50入場、11:00開演、11:30からハイタッチ・撮影会。料金と体操の最低年齢は案内に記載なし。</p>
+<a class="go" href="https://www.nagamax.jp/news/Qqu_GrcQ" target="_blank" rel="noopener noreferrer">公式案内・申込を見る</a></article>
+</div>
 </section>
-<section id="sat"><h2><b>12</b>土曜日<span>2件</span></h2>
-<article data-area="宮城" data-city="仙台市" data-locality="仙台市 若林区" data-order="0"><p class="t">12:00〜14:00</p><h3>落ち葉プール</h3><p class="p">仙台市若林区・せんだい農業園芸センター</p>
+<section id="sat"><h2><b>12</b>土曜日<span>11件</span></h2>
+<div class="grp"><article data-area="宮城" data-city="仙台市" data-locality="仙台市 若林区" data-order="4" data-aud="kids family"><p class="t">12:00〜14:00</p><h3>落ち葉プール</h3><p class="p">宮城県 仙台市若林区・せんだい農業園芸センター</p>
 <ul class="tags"><li class="out">屋外</li><li class="free">無料</li><li>予約不要</li><li>小3以下</li></ul>
-<p class="d">天候で変更の場合あり。午前の宝探しは別企画で、9:30から先着整理券。</p>
+<p class="d">天候で変更の場合あり。午前10:00〜12:00の宝探しは別企画で、9:30から先着56名に整理券。飲食・一部体験は有料。</p>
 <a class="go" href="https://www.sendai-nogyo-engei-center.jp/event/entry/600/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
-<article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="2"><p class="t">16:30〜17:15予定</p><h3>クリスマス点灯式</h3><p class="p">名取市・愛島公民館ホール集合</p>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family"><p class="t">13:30〜14:00</p><h3>どうぶつおはなしかい</h3><p class="p">宮城県 仙台市太白区・八木山動物公園フジサキの杜 ビジターセンター</p>
+<ul class="tags"><li class="in">屋内</li><li>入園料が必要</li></ul>
+<p class="d">動物のおはなし会。定員・雨天時の扱いは案内に記載なし。11〜2月は16:00閉園・最終入園15:00。 料金：参加無料・入園料が必要（金額は案内に記載なし）。</p>
+<a class="go" href="https://www.city.sendai.jp/zoo/event/day/20261212_ohanashiyama.html" target="_blank" rel="noopener noreferrer">仙台市（八木山動物公園）の案内を見る</a></article>
+<article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="6" data-aud="kids family season"><p class="t">16:30〜17:15予定</p><h3>クリスマス点灯式</h3><p class="p">宮城県 名取市・愛島公民館ホール集合</p>
 <ul class="tags"><li class="in">屋内集合</li><li>予約不要</li></ul>
-<p class="d">パネルシアター、チャイム演奏、サンタも登場。焼き芋（無料）は先着100個、16:15から整理券。料金・年齢条件は案内に記載なし。</p>
+<p class="d">パネルシアター、チャイム演奏、サンタも登場。焼き芋（無料）は数量限定で、16:15から整理券。料金・年齢条件は案内に記載なし。</p>
 <a class="go" href="https://www.city.natori.miyagi.jp/site/medeshima-kouminkan/47938.html" target="_blank" rel="noopener noreferrer">名取市の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 若林区" data-order="4" data-aud="kids family"><p class="t">9:30〜11:45</p><h3>おやこすぽーつ</h3><p class="p">宮城県 仙台市若林区・若林体育館</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">未就学児無料</li><li>予約不要</li><li>未就学児と保護者</li></ul>
+<p class="d">50組程度・先着、直接会場へ。体育館自身の案内ページは確認できず、のびすくの12月催し情報で確認。 料金：保護者400円・未就学児無料。</p>
+<a class="go" href="https://nobisuku-sendai.jp/eventinfo/index.html" target="_blank" rel="noopener noreferrer">のびすく（仙台市子育てふれあいプラザ）の催し情報を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="family couple season"><p class="t">12/12（土）・12/13（日） 10:00〜15:00</p><h3>四季の里クリスマスマーケット</h3><p class="p">福島県 福島市・四季の里</p>
+<ul class="tags"><li class="free">無料</li></ul>
+<p class="d">手作り雑貨やフード・スイーツの出店に、クリスマスコンサートと抽選会もあります。子ども向けの催しや駐車料金は案内に記載なし（駐車場はあり）。</p>
+<a class="go" href="https://www.f-kankou.jp/event/44288" target="_blank" rel="noopener noreferrer">福島市観光コンベンション協会の案内を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="kids family season"><p class="t">13:30〜14:30</p><h3>クリスマスオーナメント作り</h3><p class="p">福島県 福島市・こむこむ館 3階つくろうの部屋</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li><li>どなたでも</li></ul>
+<p class="d">再生粘土のオーナメントにクリスマスの絵を描いて飾りを作ります。先着30名程度で、当日13:00から会場前で整理券を配り、定員になり次第終了です。</p>
+<a class="go" href="https://www.f-shinkoukousha.or.jp/comcom/events/7984/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="南相馬市" data-locality="南相馬市" data-order="114" data-aud="couple family season"><p class="t">16:00〜20:00</p><h3>クリスマスマーケットinおだか</h3><p class="p">福島県 南相馬市・小高交流センター</p>
+<ul class="tags"><li>屋内外</li><li>予約不要</li><li>夕方から</li></ul>
+<p class="d">焼き菓子やオーナメントの出店、クリスマス飾りのワークショップ、音楽ライブがあり、荒天の場合のみ中止です。会場一帯の「あかりのファンタジー イルミネーション in おだか」は1/11（月・祝）まで17:00〜20:00に点灯。会場内の有料ビュッフェは要予約で12/11締切です。 料金は案内に記載なし。</p>
+<a class="go" href="https://odaka6014.jp/market/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="山形" data-city="鶴岡市" data-locality="鶴岡市" data-order="217" data-aud="kids family season"><p class="t">12/12（土）・12/19（土） 10:00／11:30／13:30／15:00（各回）</p><h3>クリスマスプラネタリウム</h3><p class="p">山形県 鶴岡市・鶴岡市中央公民館 3階プラネタリウム室</p>
+<ul class="tags"><li class="in">屋内</li><li>要予約</li></ul>
+<p class="d">「星と音楽のプラネタリウム」2026年クリスマス公開。各回定員60名・先着で、LINEで予約（11/25受付開始）。各回の空き状況は案内に記載なし。 料金：子ども（3歳以上）100円・大人（高校生以上）300円。</p>
+<a class="go" href="https://www.city.tsuruoka.lg.jp/bunka/manabi/kouminkan/star-music-planeXMAS.html" target="_blank" rel="noopener noreferrer">鶴岡市の案内を見る</a></article>
+<article data-area="山形" data-city="鶴岡市" data-locality="鶴岡市" data-order="217" data-aud="kids family"><p class="t">時間は案内に記載なし</p><h3>中央児童館 昔あそび</h3><p class="p">山形県 鶴岡市・鶴岡市中央児童館</p>
+<ul class="tags"><li class="in">屋内</li></ul>
+<p class="d">竹とんぼ・輪ゴム鉄砲・お手玉などの伝承あそび。時間・料金・申込の要否は案内に記載なし。</p>
+<a class="go" href="https://www.city.tsuruoka.lg.jp/kyoiku/shisetsu-event/kodomoevent.files/12gatuevent.pdf" target="_blank" rel="noopener noreferrer">鶴岡市の案内を見る</a></article>
+<article data-area="岩手" data-city="一関市" data-locality="一関市" data-order="324" data-aud="kids family season"><p class="t">10:30〜11:00</p><h3>一関図書館 クリスマスのおはなし会</h3><p class="p">岩手県 一関市・一関図書館 おはなしの部屋</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li></ul>
+<p class="d">クリスマスにまつわる絵本・紙芝居の読み聞かせと、わらべうたや手袋人形などのふれあい遊び。参加費と対象年齢は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.city.ichinoseki.iwate.jp/archive/p20261111130149" target="_blank" rel="noopener noreferrer">一関市の案内を見る</a></article>
+<article data-area="岩手" data-city="一関市" data-locality="一関市" data-order="324" data-aud="kids family"><p class="t">10:30〜11:40</p><h3>千厩図書館 こども映画会</h3><p class="p">岩手県 一関市・千厩図書館 1階ミニシアター</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li></ul>
+<p class="d">図書館まつりの子ども映画会で「すみっコぐらし 空の王国とふたりのコ」を上映。満席の場合は入場を断ることがあると案内されています。</p>
+<a class="go" href="https://www.city.ichinoseki.iwate.jp/archive/p20260407175803" target="_blank" rel="noopener noreferrer">一関市の案内を見る</a></article>
+</div>
 </section>
-
-<section id="sun"><h2><b>13</b>日曜日<span>3件</span></h2>
-<article data-area="福島" data-city="新地町" data-locality="新地町" data-order="4"><p class="t">10:00〜15:30</p><h3>巨大段ボール迷路</h3><p class="p">福島県新地町・わくわくランド</p>
-<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>年齢制限なし</li></ul>
-<p class="d">ふれあい動物園も全年齢（12:00〜13:00休止、混雑時は整理券）。クレープ・松ぼっくり工作は3歳以上、クレープは要予約。料金はチラシに記載なし。</p>
-<a class="go" href="https://www.somakyoka.co.jp/assets/doc/3-2_20261213.pdf" target="_blank" rel="noopener noreferrer">公式チラシを見る</a></article>
-<article data-area="山形" data-city="高畠町" data-locality="高畠町" data-order="5"><p class="t">10:30〜12:00<small style="font-size:14px">（10:00開場）</small></p><h3>人形劇・紙芝居・手遊び</h3><p class="p">山形県高畠町・浜田広介記念館</p>
-<ul class="tags"><li class="in">屋内</li><li>大人500円</li><li class="free">幼児無料</li></ul>
-<p class="d">予約の要否は案内に記載なし。</p>
-<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=6" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
-<article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="2"><p class="t">14:00〜 約40分</p><h3>トムとジェリー上映</h3><p class="p">名取市・名取市図書館</p>
+<section id="sun"><h2><b>13</b>日曜日<span>9件</span></h2>
+<div class="grp"><article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="6" data-aud="kids family"><p class="t">14:00〜 約40分</p><h3>トムとジェリー上映</h3><p class="p">宮城県 名取市・名取市図書館</p>
 <ul class="tags"><li class="in">屋内</li><li>申込不要</li><li>途中退席OK</li></ul>
-<p class="d">対象年齢と料金は案内に記載なし。</p>
+<p class="d">12月のこども映画会。定員なし。対象年齢と料金は案内に記載なし。</p>
 <a class="go" href="https://lib.city.natori.miyagi.jp/web/event/4503" target="_blank" rel="noopener noreferrer">図書館の案内を見る</a></article>
+<article data-area="福島" data-city="新地町" data-locality="新地町" data-order="116" data-aud="kids family"><p class="t">10:00〜15:30</p><h3>巨大段ボール迷路</h3><p class="p">福島県 新地町・わくわくランド</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>年齢制限なし</li></ul>
+<p class="d">迷路は12/25（金）まで遊べると案内されています。ふれあい動物園も全年齢（12:00〜13:00休止、混雑時は整理券）、クレープ作りは要予約。料金はチラシに記載なし。</p>
+<a class="go" href="https://www.somakyoka.co.jp/assets/doc/3-2_20261213.pdf" target="_blank" rel="noopener noreferrer">公式チラシを見る</a></article>
+<article data-area="山形" data-city="高畠町" data-locality="高畠町" data-order="223" data-aud="kids family season"><p class="t">10:30〜12:00（10:00開場）</p><h3>クリスマスイベント（人形劇・紙芝居）</h3><p class="p">山形県 高畠町・浜田広介記念館</p>
+<ul class="tags"><li class="in">屋内</li><li>大人500円</li><li class="free">幼児無料</li></ul>
+<p class="d">人形劇、パネルシアター、ひろすけ童話の紙芝居。入館料は大人500円・学生300円・小中学生200円。予約の要否は案内に記載なし。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=6" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="岩手" data-city="一関市" data-locality="一関市" data-order="324" data-aud="kids family season"><p class="t">10:30〜11:00</p><h3>東山図書館クリスマス会</h3><p class="p">岩手県 一関市・東山地域交流センター 2階和室</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li><li>どなたでも</li></ul>
+<p class="d">大人も子どもも楽しめるお話の上演で、お人形とふれあえてプレゼントもあり。定員は案内に記載なし。</p>
+<a class="go" href="https://www.city.ichinoseki.iwate.jp/archive/p20261116143424" target="_blank" rel="noopener noreferrer">一関市の案内を見る</a></article>
+<article data-area="岩手" data-city="一関市" data-locality="一関市" data-order="324" data-aud="kids family season"><p class="t">10:30〜11:30／14:00〜15:00</p><h3>大東図書館 ホワイトクリスマスフェス</h3><p class="p">岩手県 一関市・大東図書館 1階おはなしのへや</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>要予約</li></ul>
+<p class="d">おはなし会・腹話術・マジック＆バルーンアート、プレゼントあり。各回15組で窓口か電話で事前申込（締切は案内に記載なし）。</p>
+<a class="go" href="https://www.city.ichinoseki.iwate.jp/archive/p20261123103317" target="_blank" rel="noopener noreferrer">一関市の案内を見る</a></article>
+<article data-area="岩手" data-city="遠野市" data-locality="遠野市" data-order="325" data-aud="family couple season"><p class="t">11:00〜</p><h3>高校生合同クリスマスコンサート</h3><p class="p">岩手県 遠野市・遠野ショッピングセンターとぴあ 1F特設ステージ</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li></ul>
+<p class="d">遠野高校と花巻北高校の合同クリスマスコンサート（吹奏楽・合唱）。終了時刻は案内に記載なし。</p>
+<a class="go" href="https://tonojikan.jp/event/261213-xmasconcert/" target="_blank" rel="noopener noreferrer">遠野市観光協会の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="kids family season"><p class="t">ミニゲーム①10:00〜11:30 ②14:00〜15:30、おはなし会15:00〜15:30</p><h3>みらいあクリスマス</h3><p class="p">秋田県 秋田市・秋田県児童会館「みらいあ」</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料あり</li></ul>
+<p class="d">クリスマスにちなんだミニゲーム（各回定員50名、受付は終了15分前まで）と「パパパンダのおはなし会」があります。参加費・対象年齢は案内に記載なし。 料金は案内に記載なし（入館は無料）。</p>
+<a class="go" href="https://akita-jidoukaikan.com/events/christmas-2026/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="青森" data-city="八戸市" data-locality="八戸市" data-order="536" data-aud="kids family season"><p class="t">10:30〜12:00</p><h3>こどもはっちクリスマス会</h3><p class="p">青森県 八戸市・八戸ポータルミュージアム はっち 1F はっちひろば</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>要予約</li><li>0歳から就学前まで</li></ul>
+<p class="d">ハンドベル演奏やコンサートなど親子で楽しむクリスマス会で、定員は親子50組です。締切や空き状況は案内に記載なし。</p>
+<a class="go" href="https://hacchi.jp/event/" target="_blank" rel="noopener noreferrer">はっちの案内を見る</a></article>
+<article data-area="青森" data-city="八戸市" data-locality="八戸市" data-order="536" data-aud="season couple family"><p class="t">10:30〜14:30</p><h3>マチニワ クリスマスマーケット</h3><p class="p">青森県 八戸市・マチニワ（八戸市三日町）</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li></ul>
+<p class="d">1日限りのクリスマスマーケット（vol.3）です。出店内容は案内に記載なし（主催者はInstagramで案内）。 料金：入場無料（販売あり）。</p>
+<a class="go" href="https://hacchi.jp/event/" target="_blank" rel="noopener noreferrer">はっちの案内を見る</a></article>
+</div>
 </section>
-
+<section id="long"><h2>期間中ならいつでも<span>39件</span></h2>
+<p class="feature-intro">イルミネーションや展示など、何日も続くもの。今週末に行けるものも多いです。</p>
+<div class="grp"><article data-area="宮城" data-city="仙台市" data-locality="仙台市 青葉区" data-order="0" data-aud="couple season family"><p class="t">12/4（金）〜12/25（金）<small class="tt">平日16:00〜22:00、土曜12:00〜22:00、日曜12:00〜21:00</small></p><h3>仙台クリスマスマーケット</h3><p class="p">宮城県 仙台市青葉区・錦町公園</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">光のページェントの関連イベントとして案内されています。飲食代・駐車場は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.sentabi.jp/features/29" target="_blank" rel="noopener noreferrer">仙台観光国際協会の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 宮城野区" data-order="2" data-aud="kids family season"><p class="t">11/30（月）〜12/25（金）<small class="tt">STADIUM LIVE 平日11:00/13:00/15:00、土日祝11:00/12:30/14:00/15:30</small></p><h3>うみの杜クリスマス</h3><p class="p">宮城県 仙台市宮城野区・仙台うみの杜水族館</p>
+<ul class="tags"><li>屋内外</li></ul>
+<p class="d">イルカ・アシカのショーがクリスマス版に。オーナメントづくりは12/12・13・19〜25の11:00〜15:00（最終受付14:45）、年齢制限は案内に記載なし。 料金：入館料 大人2,400円・小学生1,200円・幼児（4才以上）700円ほか。オーナメントづくり500円。</p>
+<a class="go" href="https://www.uminomori.jp/umino/uminomorichristmas2026/index.html" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 青葉区" data-order="0" data-aud="couple season family"><p class="t">12/4（金）〜12/27（日）<small class="tt">18:00〜21:00（日〜木）、18:00〜22:00（金・土）、12/24は18:00〜22:00</small></p><h3>SENDAI光のページェント</h3><p class="p">宮城県 仙台市青葉区・定禅寺通（仙台三越前〜定禅寺ガーデンヒルズ迎賓館前）</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">期間中は約1分間消灯して再点灯する「スターライトウインク」が18:30・19:00・20:00ごろ（時間は調整中と案内）。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.sentabi.jp/features/29" target="_blank" rel="noopener noreferrer">仙台観光国際協会の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 泉区" data-order="1" data-aud="couple season family"><p class="t">12/12（土）〜12/27（日）<small class="tt">17:00〜21:00（園内）。緑化ホール・Kasvicafeは20:00まで</small></p><h3>七北田公園イルミ＆キャンドル</h3><p class="p">宮城県 仙台市泉区・やまいちサステナパーク七北田公園（都市緑化ホールほか）</p>
+<ul class="tags"><li>屋内外</li><li class="free">無料あり</li><li>夕方から</li></ul>
+<p class="d">泉ヶ池周辺のイルミネーションと、緑化ホールのクリスマスツリー・キャンドル。雨天時の扱いは案内に記載なし。 料金は案内に記載なし（仙台観光国際協会の案内では無料・公園駐車場は有料）。 休み：緑化ホール・Kasvicafeは月曜休館。</p>
+<a class="go" href="https://sendai-green-association.jp/event/20010/" target="_blank" rel="noopener noreferrer">主催者（仙台市公園緑地協会）の案内を見る</a></article>
+<article data-area="宮城" data-city="多賀城市" data-locality="多賀城市" data-order="5" data-aud="kids family"><p class="t">10/10（土）〜12/27（日）<small class="tt">9:30〜17:00（発券は16:30まで）</small></p><h3>ポケモン×工芸展</h3><p class="p">宮城県 多賀城市・東北歴史博物館 特別展示室</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">未就学児無料</li><li>予約不要</li></ul>
+<p class="d">当日券の販売枚数に1日あたりの制限はないと案内されています。関連イベントの各回は受付終了・終了と表示。 料金：一般1,600円、小・中・高校生800円、未就学児無料。 休み：月曜休館（祝日・振替休日の場合は翌日）。</p>
+<a class="go" href="https://www.thm.pref.miyagi.jp/exhibition/17030/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="宮城" data-city="山元町" data-locality="山元町" data-order="7" data-aud="couple season family"><p class="t">12/5（土）〜12/27（日）の金・土・日<small class="tt">18:00〜20:00</small></p><h3>コダナリエ2026</h3><p class="p">宮城県 山元町・小平農村公園</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">期間中の金・土・日のみ点灯。今年で最後と案内されています。駐車場は案内に記載なし。 料金は案内に記載なし。 休み：月〜木曜は開催なし。</p>
+<a class="go" href="https://www.town.yamamoto.miyagi.jp/site/kankou/30936.html" target="_blank" rel="noopener noreferrer">山元町の案内を見る</a></article>
+<article data-area="宮城" data-city="女川町" data-locality="女川町" data-order="9" data-aud="couple season"><p class="t">12/6（日）〜2027/1/11（月・祝）<small class="tt">16:20〜22:30（12/24・12/31は翌朝6:00まで）</small></p><h3>おながわレンガみちイルミ</h3><p class="p">宮城県 女川町・おながわレンガみち（女川駅前広場〜道の駅おながわ〜海岸広場）</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">約2万球のイルミネーション。12/19（土）17:00〜21:10にモデル撮影会（2,000円）あり。 料金は案内に記載なし。</p>
+<a class="go" href="https://onagawa-matsuri.jp/winter/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="宮城" data-city="利府町" data-locality="利府町" data-order="8" data-aud="couple season"><p class="t">12/14（月）〜2027/1/15（金）<small class="tt">17:00〜23:30（予定）</small></p><h3>利府駅前イルミネーション</h3><p class="p">宮城県 利府町・利府駅前</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">宮城県の観光イベント一覧での案内のみで、内容の詳細は案内に記載なし。問い合わせは利府町商工観光課。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.pref.miyagi.jp/site/event/kankouevent-r0812.html" target="_blank" rel="noopener noreferrer">宮城県の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 青葉区" data-order="0" data-aud="kids family season"><p class="t">12/22（火）〜1/24（日）<small class="tt">時間は案内に記載なし</small></p><h3>冬こそ博物館 ミニたこ</h3><p class="p">宮城県 仙台市青葉区・仙台市博物館</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>観覧料が必要</li></ul>
+<p class="d">プレイミュージアム「とべとべ！ミニたこ」と、影絵・福笑いの「なつかしの遊び場コーナー」（2/23まで）。年末年始の休館日は案内に記載なし。 料金：常設展観覧券が必要（仙台観光国際協会の案内では一般・大学生460円、高校230円、小・中学生110円）。</p>
+<a class="go" href="https://www.city.sendai.jp/museum/shisetsuannai/huyuhaku2026.html" target="_blank" rel="noopener noreferrer">仙台市博物館の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 泉区" data-order="1" data-aud="couple season"><p class="t">11/6（金）〜2027/2/28（日）<small class="tt">16:30〜23:00（2027/2/1以降は17:00〜23:00）</small></p><h3>ロイヤルパーク ひかりの森</h3><p class="p">宮城県 仙台市泉区・仙台ロイヤルパークホテル ガーデン</p>
+<ul class="tags"><li class="out">屋外</li><li class="free">観覧無料</li><li>夕方から</li></ul>
+<p class="d">ホテルガーデンのイルミネーションと焚き火カフェ（マシュマロ2個200円、ドリンク500円、現金のみ）。1/31と2/27は遊歩道の開始が18:00。 料金は案内に記載なし（仙台観光国際協会の案内では観覧無料）。焚き火カフェは有料。</p>
+<a class="go" href="https://www.srph.co.jp/pickup/lf5lnu613s/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="宮城" data-city="石巻市" data-locality="石巻市" data-order="10" data-aud="kids family"><p class="t">1/9（土）〜4/4（日）<small class="tt">9:00〜17:00（入館は16:30まで）</small></p><h3>仮面ライダー イラスト展</h3><p class="p">宮城県 石巻市・石ノ森萬画館 2階企画展示室</p>
+<ul class="tags"><li class="in">屋内</li></ul>
+<p class="d">石ノ森萬画館の第101回特別企画展。初日の催しは案内に記載なし。 料金は案内に記載なし。 休み：毎週火・水曜休館（2/23、3/17、3/24、3/30、3/31は開館）。</p>
+<a class="go" href="https://www.mangattan.jp/manga/mangattan_info/30298/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="郡山市" data-locality="郡山市" data-order="112" data-aud="couple family season"><p class="t">12/4（金）〜12/25（金）<small class="tt">日没〜20:00</small></p><h3>スペースパークのクリスマス夜景</h3><p class="p">福島県 郡山市・郡山市ふれあい科学館スペースパーク 22階展望ロビー</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>夕方から</li></ul>
+<p class="d">「Christmas Dreams in SPACEPARK 2026」。地上96mの夜景とシンボルオブジェの光を、屋内の展望ロビーから無料で楽しめます。 休み：月曜休館（12/14・12/21）。</p>
+<a class="go" href="https://space-park.jp/contents/archives/202611/191000.html" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="いわき市" data-locality="いわき市" data-order="113" data-aud="kids family season"><p class="t">12/24（木）〜1/7（木）<small class="tt">10:00〜12:00・13:00〜15:00</small></p><h3>文学館クラフトワークショップ</h3><p class="p">福島県 いわき市・いわき市立草野心平記念文学館 アトリウムロビー</p>
+<ul class="tags"><li class="in">屋内</li></ul>
+<p class="d">冬休みに、羊とカエルのストラップ、まが玉、缶バッジ、凧作りができます。ストラップ作りは針を使うため保護者の同伴が必要です。 料金：材料費 無料〜300円。 休み：月曜（12/28・1/4）と12/29〜1/1は休館。</p>
+<a class="go" href="https://kankou-iwaki.or.jp/event/52477" target="_blank" rel="noopener noreferrer">いわき市観光サイトの案内を見る</a></article>
+<article data-area="福島" data-city="いわき市" data-locality="いわき市" data-order="113" data-aud="kids family season"><p class="t">12/26（土）〜1/11（月・祝）<small class="tt">ミニゲーム 10:30〜12:00・13:00〜15:00（12/29〜1/3）</small></p><h3>サンマ神社へ初もうで</h3><p class="p">福島県 いわき市・アクアマリンふくしま 本館1階エントランスホール</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">未就学児無料</li></ul>
+<p class="d">絵馬書き（12/26〜1/3、各日数量限定）、おさかな福笑い（12/26〜1/3）、サンマミニゲーム（12/29〜1/3）があり、絵馬の展示は1/11まで。水族館は年末年始も営業しています。 料金：福笑い・ミニゲームは無料（入館料 大人1,850円・6〜18歳900円・未就学児無料）。</p>
+<a class="go" href="https://www.aquamarine.or.jp/events/winteraquamarine-sanma/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="郡山市" data-locality="郡山市" data-order="112" data-aud="kids family"><p class="t">12/5（土）〜1/30（土）の土日祝ほか<small class="tt">13:00〜13:45（12/5〜1/11の土日祝と12/24〜1/7）／11:00・14:00（1/16〜1/30の土日）</small></p><h3>キッズアワー「こどものほし」</h3><p class="p">福島県 郡山市・郡山市ふれあい科学館スペースパーク 宇宙劇場</p>
+<ul class="tags"><li class="in">屋内</li></ul>
+<p class="d">幼児から小学校低学年の子と家族向けのプラネタリウム（約45分）で、冬の星座や生まれたばかりの星を紹介します。料金と休館日は施設のプログラムガイドによるもので、休館期間（12/30〜1/3）中の上映はありません。 料金：宇宙劇場 幼児100円・小中学生200円・一般400円（座席を使用しない幼児は無料）。 休み：月曜休館（12/14・12/21・1/18）、12/30〜1/3、1/12、1/18〜1/22休館（12/28・1/4は開館）。</p>
+<a class="go" href="https://space-park.jp/contents/kids/archives/202611/191000.html" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="couple season"><p class="t">12/4（金）〜1/31（日）<small class="tt">17:00〜23:00</small></p><h3>光のしずくイルミネーション</h3><p class="p">福島県 福島市・福島駅東口駅前広場・パセオ通り周辺</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">福島駅東口から歩いて見られる街なかのイルミネーション。公式サイトに消灯・再点灯に関するお知らせが出ているため、出かける前に点灯状況を確認するのが安心です。 料金は案内に記載なし。</p>
+<a class="go" href="https://hikarinosizuku.com/top/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="福島" data-city="郡山市" data-locality="郡山市" data-order="112" data-aud="couple season"><p class="t">12/4（金）〜2/14（日）<small class="tt">17:00〜23:30</small></p><h3>ビッグツリーページェント</h3><p class="p">福島県 郡山市・郡山駅西口駅前広場・東口駅前広場・駅前大通り</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">郡山駅前一帯を彩る恒例の冬のイルミネーション（第21回）。駅から歩いて見られます。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.kanko-koriyama.gr.jp/information/detail16800.html" target="_blank" rel="noopener noreferrer">郡山市観光協会の案内を見る</a></article>
+<article data-area="山形" data-city="鶴岡市" data-locality="鶴岡市" data-order="217" data-aud="family season"><p class="t">12/5（土）〜12/20（日）<small class="tt">10:00集合（12:00終了予定）</small></p><h3>月山 クリスマスリース作り</h3><p class="p">山形県 鶴岡市・月山ビジターセンター</p>
+<ul class="tags"><li>予約不要</li></ul>
+<p class="d">自然素材でクリスマスリースや飾りを作る「いつでもクリスマスリース作り」。対象年齢は案内に記載なし。 料金：大人500円・子ども100円（保険料・材料費含む）。 休み：月曜日（期間中の火〜日に開催）。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=4" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="山形" data-city="鶴岡市" data-locality="鶴岡市" data-order="217" data-aud="couple season"><p class="t">12/19（土）〜1/3（日）<small class="tt">16:00〜19:00（12/21〜23は18:00まで）</small></p><h3>鶴岡 アイスリンクイルミ</h3><p class="p">山形県 鶴岡市・小真木原スケート場</p>
+<ul class="tags"><li class="in">屋内</li><li>夕方から</li></ul>
+<p class="d">鶴岡冬まつりの「アイスリンクイルミネーション in 小真木原スケート場」。料金や滑走の有無は案内に記載なし。 休み：1/1は休業。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=6" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="山形" data-city="山形市" data-locality="山形市" data-order="220" data-aud="couple season family"><p class="t">11/20（金）〜1/11（月・祝）<small class="tt">時間は案内に記載なし</small></p><h3>光のプロムナード</h3><p class="p">山形県 山形市・七日町大通り（十日町角〜文翔館）</p>
+<ul class="tags"><li class="out">屋外</li><li>予約不要</li></ul>
+<p class="d">第36回。七日町大通りを約12万個のLEDで装飾。点灯時間は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=3" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="山形" data-city="東根市" data-locality="東根市" data-order="221" data-aud="couple season family"><p class="t">11/28（土）〜1/11（月・祝）<small class="tt">時間は案内に記載なし</small></p><h3>ひがしねウィンターフェス</h3><p class="p">山形県 東根市・東根市公益文化施設「まなびあテラス」</p>
+<ul class="tags"><li>屋内外</li></ul>
+<p class="d">屋外イルミネーションと週末限定のクリスマスマーケット。マーケットの日程・時間と点灯時間は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=3" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="山形" data-city="鶴岡市" data-locality="鶴岡市" data-order="217" data-aud="couple season family"><p class="t">11/3（火・祝）〜1/11（月・祝）<small class="tt">16:30〜21:30</small></p><h3>藤島イルミネーション</h3><p class="p">山形県 鶴岡市・藤島歴史公園「Hisu花」</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">藤の花がテーマで、30m四方の大藤棚をイルミネーションで再現。JR藤島駅から徒歩10分、料金は案内に記載なし。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=2" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="山形" data-city="山形市" data-locality="山形市" data-order="220" data-aud="couple season"><p class="t">12/26（土）〜2/23（火）の特定日<small class="tt">17:00〜21:00</small></p><h3>蔵王 樹氷ライトアップ</h3><p class="p">山形県 山形市・蔵王ロープウェイ 地蔵山頂駅周辺</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">夜の樹氷をライトアップ。山頂はマイナス10度以下になるため防寒必須。個別の開催日は案内に記載なしのため公式で要確認。 料金：ロープウェイ往復 大人4,600円・こども（6〜11歳）2,300円。 休み：特定日のみ開催（計31日間、開催日は案内に記載なし）。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=7" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="山形" data-city="鶴岡市" data-locality="鶴岡市" data-order="217" data-aud="kids family"><p class="t">12/1（火）〜3/31（水）<small class="tt">9:00〜17:00（最終入館16:00）</small></p><h3>加茂水族館 冬の企画展</h3><p class="p">山形県 鶴岡市・鶴岡市立加茂水族館 レクチャールーム</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">未就学児無料</li><li>予約不要</li></ul>
+<p class="d">企画展「採集展〜水族館の生き物はどこからくる？〜」はパネルや体験ゲーム、フォトコーナー（生き物の展示はなし）。令和9年1/1〜2/28は小中学生の入館料が無料、年末年始の営業時間は案内に記載なし。 料金：一般1,500円・小中学生500円・未就学児無料（1/1〜2/28は小中学生無料）。 休み：年中無休。</p>
+<a class="go" href="https://kamo-kurage.jp/topics/kikakuten_2026/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="岩手" data-city="遠野市" data-locality="遠野市" data-order="325" data-aud="kids family"><p class="t">12/12（土）・13（日）・19（土）・20（日）・26（土）、1/9（土）<small class="tt">10:30〜11:30／13:00〜15:00</small></p><h3>カッパおじさんのおはなし会</h3><p class="p">岩手県 遠野市・遠野市観光協会 交流ホール（旅の蔵遠野）</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li></ul>
+<p class="d">カッパ淵の「カッパおじさん」が冬の間に開くカッパのおはなし会で、時間内は出入り自由。予約の要否は案内に記載なし。 休み：上記の日のみ開催。</p>
+<a class="go" href="https://tonojikan.jp/event/kappa-talkshow/" target="_blank" rel="noopener noreferrer">遠野市観光協会の案内を見る</a></article>
+<article data-area="岩手" data-city="盛岡市" data-locality="盛岡市" data-order="327" data-aud="family couple"><p class="t">11/14（土）〜1/17（日）<small class="tt">10:00〜17:00（入場16:30まで）</small></p><h3>田中達也展 みたてのくみたて</h3><p class="p">岩手県 盛岡市・盛岡市民文化ホール 展示ホール</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">未就学児無料</li><li>予約不要</li><li>どなたでも</li></ul>
+<p class="d">ミニチュア写真家・田中達也さんの「見立て」作品展。前売券は一般1,000円・小中高生500円、盛岡駅から徒歩約3分。 料金：当日 一般・大学生1,200円、小中高生800円、未就学児無料。 休み：月曜休館（1/11は開館）、12/28〜1/4休館。</p>
+<a class="go" href="https://www.mfca.jp/shiminbunka/jigyo/r8tatsuya-tanaka" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="岩手" data-city="雫石町" data-locality="雫石町" data-order="328" data-aud="family couple season"><p class="t">12/1（火）〜1/17（日）<small class="tt">16:00〜20:00（最終入場19:00）※12/31は16:00〜19:00（最終入場18:00）</small></p><h3>KOIWAI Winter Lights</h3><p class="p">岩手県 雫石町・小岩井農場・まきば園</p>
+<ul class="tags"><li class="out">屋外</li><li class="free">小学生以下無料</li><li>夕方から</li><li>どなたでも</li></ul>
+<p class="d">第13回「銀河農場の夜」。12/31は18:30〜、1/1は19:30〜に約5分間の花火があり、休業日は案内に記載なし。 料金：中学生以上1,000円・小学生以下無料。</p>
+<a class="go" href="https://www.koiwaifarm.com/event/post-4119/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="岩手" data-city="盛岡市" data-locality="盛岡市" data-order="327" data-aud="couple family season"><p class="t">11/6（金）〜3/17（水）<small class="tt">17:00〜22:00</small></p><h3>盛岡駅前イルミネーション</h3><p class="p">岩手県 盛岡市・盛岡駅前「滝の広場」・駅ビルフェザン・盛岡駅前商店街</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">盛岡駅前から開運橋手前までの商店街などで点灯し、今年は新たに「盛岡駅前光のたま」を設置。内容は変更になる場合があると案内されています。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.jreast.co.jp/press/2026/morioka_j/20261028_m03.pdf" target="_blank" rel="noopener noreferrer">主催者（JR東日本盛岡支社）の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="kids family season"><p class="t">12/6・13・20・27（各日曜）<small class="tt">10:00〜15:00（入園は14:30まで）</small></p><h3>大森山 クリスマス動物園</h3><p class="p">秋田県 秋田市・秋田市大森山動物園</p>
+<ul class="tags"><li>屋内外</li><li>予約不要</li></ul>
+<p class="d">12/20（日）はサンタを探せ（10:00〜）、クリスマスコンサート、サンタ＆トナカイと記念撮影（13:30〜）など。一部企画は整理券・抽選・定員ありで、入園料は案内に記載なし。 料金は案内に記載なし。 休み：日曜日のみ開催。</p>
+<a class="go" href="https://www.city.akita.lg.jp/zoo/news/1008854/1053697.html" target="_blank" rel="noopener noreferrer">秋田市の案内を見る</a></article>
+<article data-area="秋田" data-city="横手市" data-locality="横手市" data-order="432" data-aud="couple season family"><p class="t">12/5（土）〜2/14（日）<small class="tt">17:00〜24:00（12/24・12/31は翌2:00まで）</small></p><h3>槻の木光のファンタジー</h3><p class="p">秋田県 横手市・浅舞感恩講保育園隣・琵琶沼周辺（横手市平鹿町浅舞）</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">高さ約40mの槻の木（ケヤキ）を3万球以上のLEDでクリスマスツリーのようにライトアップします（第39回）。駐車場マップは案内ページにあり、料金は案内に記載なし。</p>
+<a class="go" href="https://www.city.yokote.lg.jp/kanko/1004047/1004499.html" target="_blank" rel="noopener noreferrer">横手市の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="couple season family"><p class="t">11/28（土）〜2/28（日）<small class="tt">時間は案内に記載なし</small></p><h3>あきた光のファンタジー</h3><p class="p">秋田県 秋田市・なかいちウィンターパーク（エリアなかいち周辺）</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">「なかいちウィンターパーク2026-2027」のイルミネーションです。点灯時間・具体的な点灯場所は案内に記載なし（チラシ・SNSで案内）。 料金は案内に記載なし。</p>
+<a class="go" href="https://akita-nakaichi.com/winter-park/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="kids family season"><p class="t">1/9（土）・1/10（日）・1/11（月・祝）ほか2月まで指定日<small class="tt">10:00〜15:00（入園は14:30まで）</small></p><h3>大森山 雪の動物園</h3><p class="p">秋田県 秋田市・秋田市大森山動物園</p>
+<ul class="tags"><li>屋内外</li><li>予約不要</li></ul>
+<p class="d">冬期の指定日だけ開く「雪の動物園」です。2027年の催しの内容と入園料は案内に記載なし。 料金は案内に記載なし。 休み：開園は指定日のみ（1月は9・10・11・16・17・23・24・30・31日）。</p>
+<a class="go" href="https://www.city.akita.lg.jp/zoo/news/1003729.html" target="_blank" rel="noopener noreferrer">秋田市の案内を見る</a></article>
+<article data-area="青森" data-city="青森市" data-locality="青森市" data-order="535" data-aud="couple season family kids"><p class="t">12/11（金）〜12/25（金）<small class="tt">月〜木16:00〜20:00、金16:00〜20:30、土日と24・25日11:00〜20:30（LO20:00）</small></p><h3>クリスマスマーケットinアスパム</h3><p class="p">青森県 青森市・青森県観光物産館アスパム 西側特設会場・館内、青い海公園</p>
+<ul class="tags"><li>屋内外</li><li class="free">無料</li><li>予約不要</li></ul>
+<p class="d">高さ約10mのツリーと冬花火（12/12・13・18・19・20・24・25、通常19:00頃）。12/19（土）10:00〜16:00は子ども向けクラフト体験、12/13（日）のサンタリースづくりは要申込です。 料金：入場無料（飲食・物販は別途）。</p>
+<a class="go" href="https://www.aomori-kanko.or.jp/aspam/christmas-market/" target="_blank" rel="noopener noreferrer">アスパムの案内を見る</a></article>
+<article data-area="青森" data-city="青森市" data-locality="青森市" data-order="535" data-aud="family kids season"><p class="t">12/12（土）〜12/25（金）<small class="tt">平日11:00・13:30・15:30、土日祝と24・25日10:00・11:30・13:30・15:30（各15〜20分）</small></p><h3>浅虫水族館 クリスマスイルカ</h3><p class="p">青森県 青森市・浅虫水族館 イルカプール</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料あり</li><li>予約不要</li></ul>
+<p class="d">イルカパフォーマンスのクリスマスバージョンで、席は約400席の先着順です。12月の毎週土曜（12・19・26日）14:30からはキタオットセイのイベント（約10分）もあります。 料金：一般1,200円・こども（高校生以下）無料。</p>
+<a class="go" href="https://asamushi-aqua.com/news/notice/9632" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="青森" data-city="八戸市" data-locality="八戸市" data-order="536" data-aud="season couple family"><p class="t">11/28（土）〜12/25（金）<small class="tt">時間は案内に記載なし</small></p><h3>はっちのクリスマス</h3><p class="p">青森県 八戸市・八戸ポータルミュージアム はっち・マチニワ</p>
+<ul class="tags"><li>屋内外</li></ul>
+<p class="d">クリスマスツリー、外壁イルミネーション、マチニワのバルーンデコレーションが楽しめます。点灯時間・料金は案内に記載なし。 休み：はっち休館日：火曜日（祝日の場合は翌日）。</p>
+<a class="go" href="https://hacchi.jp/programs2/season/2026/05.html" target="_blank" rel="noopener noreferrer">はっちの案内を見る</a></article>
+<article data-area="青森" data-city="十和田市" data-locality="十和田市" data-order="534" data-aud="couple season family"><p class="t">12/18（金）〜2/21（日）<small class="tt">16:30〜21:00（12/23〜1/5は23:00まで）</small></p><h3>アーツ・トワダ冬イルミ</h3><p class="p">青森県 十和田市・十和田市現代美術館 アート広場</p>
+<ul class="tags"><li class="out">屋外</li><li class="free">無料</li><li>予約不要</li><li>夕方から</li></ul>
+<p class="d">初日12/18（金）17:20から約20分、点灯カウントダウンなどの点灯式があります。年末年始（12/23〜1/5）は23時まで点灯。</p>
+<a class="go" href="https://www.city.towada.lg.jp/kanko/event/arts-towada-winter-illumination.html" target="_blank" rel="noopener noreferrer">十和田市の案内を見る</a></article>
+<article data-area="青森" data-city="弘前市" data-locality="弘前市" data-order="533" data-aud="couple season family"><p class="t">12/1（火）〜2/28（日）<small class="tt">日没〜21:30（12/18〜24は23:00まで、12/25〜1/3は翌1:00まで延長）</small></p><h3>冬に咲くさくらライトアップ</h3><p class="p">青森県 弘前市・弘前公園 追手門付近を中心とした外濠</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">外濠の桜の木を桜色にライトアップする「弘前エレクトリカルファンタジー」の一つで、追手門広場や市役所前庭、弘前駅2F自由通路のイルミネーションも同じ期間に点灯します。料金は案内に記載なし。</p>
+<a class="go" href="https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_winter_electricalfantasy" target="_blank" rel="noopener noreferrer">弘前観光コンベンション協会の案内を見る</a></article>
+<article data-area="青森" data-city="青森市" data-locality="青森市" data-order="535" data-aud="kids family season"><p class="t">1/4（月）〜2/28（日）<small class="tt">10:00〜16:00</small></p><h3>あおもりホワイトビーチデイ</h3><p class="p">青森県 青森市・青森駅前ビーチ</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">雪のすべり台や宝探しなど雪のアクティビティを楽しめます。料金・対象年齢は案内に記載なし。</p>
+<a class="go" href="https://www.city.aomori.aomori.jp/bunka_sports_kankou/kankou/1005278/1005296/1008116.html" target="_blank" rel="noopener noreferrer">青森市の案内を見る</a></article>
+<article data-area="青森" data-city="青森市" data-locality="青森市" data-order="535" data-aud="couple season family"><p class="t">12/11（金）〜3/15（月）<small class="tt">16:00〜21:00</small></p><h3>あおもり灯りと紙のページェント</h3><p class="p">青森県 青森市・ねぶたの家ワ・ラッセ 西の広場ほか</p>
+<ul class="tags"><li class="out">屋外</li><li>夕方から</li></ul>
+<p class="d">あおもり冬のワンダーランドの一つで、ねぶた技法の和紙オブジェ「雪だるま〜る」や「ねぶた玉」が青森ベイエリアを照らします。12/26（土）は同じ広場で青森夜市（16:00〜21:00）もあります。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.city.aomori.aomori.jp/bunka_sports_kankou/kankou/1005278/1005296/1008116.html" target="_blank" rel="noopener noreferrer">青森市の案内を見る</a></article>
+</div>
+</section>
 <section id="later"><h2>来週以降<span>申込締切に注意</span></h2>
-<article data-area="岩手" data-city="奥州市" data-locality="奥州市" data-order="6"><p class="t">12/18（金）10:00〜11:00</p><h3>親子クリスマスリトミック</h3><p class="p">奥州市水沢・駒形こどもの杜</p>
+<div class="grp"><p class="gh">12/14〜12/20<span>17件</span></p>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family"><p class="t">12/15（火）<small class="tt">10:30〜11:00</small></p><h3>おもちゃばこnoおはなし箱</h3><p class="p">宮城県 仙台市太白区・のびすく長町南 ふれあいひろば（ララガーデン長町5階）</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li></ul>
+<p class="d">お話やふれあい遊びの時間。申込不要で直接ひろばへ。 料金は案内に記載なし。</p>
+<a class="go" href="https://nobisuku-sendai.jp/event-nagamachi/p-event.cgi?month=12&amp;year=2026" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="岩手" data-city="奥州市" data-locality="奥州市" data-order="329" data-aud="family season"><p class="t">12/18（金）<small class="tt">10:00〜11:00</small></p><h3>親子でクリスマスリトミック</h3><p class="p">岩手県 奥州市・水沢・駒形こどもの杜</p>
 <ul class="tags"><li class="due">12/15（火）締切</li><li>電話予約</li><li>先着6組</li></ul>
-<p class="d">料金、詳しい年齢条件、空きは未確認。</p>
+<p class="d">料金と年齢条件は案内に記載なし。空きは未確認。</p>
 <a class="go" href="https://www.city.oshu.iwate.jp/material/files/group/65/omoteR0812.pdf" target="_blank" rel="noopener noreferrer">奥州市の案内を見る</a></article>
-<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1"><p class="t">12/19（土）13:00〜14:00</p><h3>おもちゃ病院</h3><p class="p">仙台市太白区・のびすく長町南</p>
+<article data-area="宮城" data-city="名取市" data-locality="名取市" data-order="6" data-aud="kids family season"><p class="t">12/19（土）<small class="tt">13:00〜18:00</small></p><h3>なとり冬まつり</h3><p class="p">宮城県 名取市・ホームセンタームサシ名取店 西側駐車場</p>
+<ul class="tags"><li class="out">屋外</li><li class="free">無料</li></ul>
+<p class="d">パトカー等の展示やミニ消防車の乗車体験、夕方からクリスマスツリーのイルミネーション。駐車場はムサシ駐車場と十三塚公園（200台・徒歩約15分）、雨天時は案内に記載なし。</p>
+<a class="go" href="https://www.kankou.natori.miyagi.jp/event/event-2749/" target="_blank" rel="noopener noreferrer">名取市観光物産協会の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="family"><p class="t">12/19（土）<small class="tt">13:00〜14:00</small></p><h3>おもちゃ病院</h3><p class="p">宮城県 仙台市太白区・のびすく長町南</p>
 <ul class="tags"><li class="due">12/12（土）から申込</li><li class="in">屋内</li><li>先着12組</li></ul>
-<p class="d">乳幼児親子向け。修理費用は案内に記載なし。</p>
+<p class="d">乳幼児親子向け。修理費用は案内に記載なし（必要な場合は当日会場で支払い）。</p>
 <a class="go" href="https://nobisuku-sendai.jp/event-nagamachi/p-event.cgi?month=12&amp;year=2026" target="_blank" rel="noopener noreferrer">のびすくの案内を見る</a></article>
-<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="3"><p class="t">12/20（日）10:30〜11:45</p><h3>こむこむサンタ</h3><p class="p">福島市・こむこむ館</p>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="kids family season"><p class="t">12/19（土）<small class="tt">10:00〜15:00</small></p><h3>コラッセふくしまクリスマス</h3><p class="p">福島県 福島市・コラッセふくしま 1階アトリウム</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li></ul>
+<p class="d">学生のオーケストラ・合唱などの演奏に加え、子ども広場や大人向け朗読会があります。子ども広場の内容は案内に記載なし。駐車場は有料。</p>
+<a class="go" href="https://www.f-kankou.jp/event/44609" target="_blank" rel="noopener noreferrer">福島市観光コンベンション協会の案内を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="family couple season"><p class="t">12/19（土）・12/20（日）<small class="tt">16:00〜19:00（最終入場18:30）</small></p><h3>じょーもぴあ宮畑ナイトミュージアム</h3><p class="p">福島県 福島市・じょーもぴあ宮畑</p>
+<ul class="tags"><li>屋内外</li><li class="free">無料</li><li>夕方から</li></ul>
+<p class="d">懐中電灯で暗い展示室を巡る「暗闇の世界」（有料）、入口のイルミネーション、笛の演奏などがあります。ドームプラネタリウム「縄文時代の星空」は事前申込制（11/16受付開始）で、残数は案内に記載なし。 料金：入場無料（展示室は大人200円・高校生以下100円・未就学児無料）。</p>
+<a class="go" href="https://www.f-kankou.jp/event/44282" target="_blank" rel="noopener noreferrer">福島市観光コンベンション協会の案内を見る</a></article>
+<article data-area="福島" data-city="いわき市" data-locality="いわき市" data-order="113" data-aud="kids family season"><p class="t">12/19（土）・20（日）・24（木）・25（金）<small class="tt">15:00〜15:15</small></p><h3>ごんべえのクリスマスプレゼント</h3><p class="p">福島県 いわき市・アクアマリンふくしま 本館1階エントランスホール</p>
+<ul class="tags"><li>屋内外</li><li class="free">未就学児無料</li><li>予約不要</li></ul>
+<p class="d">水族館のマスコット「ごんべえ」が各日先着100名にプレゼントを配ります。12/19・20は16:00から屋外でキャンドル点灯式（15:45集合・雨天中止）、館内のサンマツリーは12/25まで。近くの小名浜アクアマリンパークでは17:00〜22:00にイルミネーション（1/11まで）もあります。 料金：入館料が必要（大人1,850円・6〜18歳900円・未就学児無料）。</p>
+<a class="go" href="https://www.aquamarine.or.jp/events/winteraquamarine-sanma/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="山形" data-city="上山市" data-locality="上山市" data-order="218" data-aud="kids family season"><p class="t">12/19（土）<small class="tt">13:00〜15:00（終了予定）</small></p><h3>上山城 リース＆スノードーム</h3><p class="p">山形県 上山市・上山城郷土資料館</p>
+<ul class="tags"><li class="in">屋内</li><li>要予約</li></ul>
+<p class="d">体験教室「クリスマスリース＆スノードームを作ろう」。定員10名・予約制（先着順、空きがあれば当日申込可）。対象年齢は案内に記載なし。 料金：入館料＋500円（材料費・保険料）。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=6" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="岩手" data-city="一関市" data-locality="一関市" data-order="324" data-aud="kids family season"><p class="t">12/19（土）<small class="tt">11:00〜11:30</small></p><h3>花泉図書館クリスマスおはなし会</h3><p class="p">岩手県 一関市・花泉図書館 おはなしのへや</p>
+<ul class="tags"><li class="in">屋内</li></ul>
+<p class="d">クリスマスの絵本やパネルシアター、手遊びなど。参加費・対象・申込方法は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.city.ichinoseki.iwate.jp/archive/p20261116094446" target="_blank" rel="noopener noreferrer">一関市の案内を見る</a></article>
+<article data-area="秋田" data-city="男鹿市" data-locality="男鹿市" data-order="430" data-aud="kids family season"><p class="t">12/19（土）・12/20（日）<small class="tt">各日14:00〜（10分程度）</small></p><h3>GAO サンタダイバー</h3><p class="p">秋田県 男鹿市・男鹿水族館GAO 1階 男鹿の海大水槽</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料あり</li></ul>
+<p class="d">大水槽にサンタのダイバーが登場します。生き物の状況等により急に変更となる場合があります。冬期の開館は9:00〜16:00（最終入館15:00）。 料金：入館料 大人1,300円・小中学生500円・幼児（未就学児）無料。</p>
+<a class="go" href="https://www.gao-aqua.jp/event/53480.html" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="season couple family"><p class="t">12/19（土）<small class="tt">時間は案内に記載なし</small></p><h3>なかいちクリスマスマーケット</h3><p class="p">秋田県 秋田市・エリアなかいち（悪天候時は2F展示ホール）</p>
+<ul class="tags"><li>屋内外</li></ul>
+<p class="d">なかいちウィンターパークのクリスマスマーケットで、同日にライブイベントもあります。案内ページの表記は「ウリスマスマーケット 12/19」で、時間・内容は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://akita-nakaichi.com/winter-park/" target="_blank" rel="noopener noreferrer">主催者の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 宮城野区" data-order="2" data-aud="couple family season"><p class="t">12/20（日）<small class="tt">17:30開館〜20:00閉館（最終入館19:00）</small></p><h3>夜の水族館クリスマス</h3><p class="p">宮城県 仙台市宮城野区・仙台うみの杜水族館</p>
+<ul class="tags"><li>屋内外</li><li>要予約</li><li>夕方から</li></ul>
+<p class="d">夜のイルカパフォーマンス（18:30〜約10分）や、12/20限定のフルート演奏とイワシのショーのコラボ（18:00〜約15分）。当日の窓口・券売機での販売はありません。12/19は年間パスポート所持者限定です。 料金：大人2,400円・中高生1,700円・小学生1,200円・幼児700円・シニア1,800円、年間パスポート所持者は無料。 申込：11/20（金）12:00からオンライン販売・数量限定。</p>
+<a class="go" href="https://www.uminomori.jp/umino/2026xmas_night/index.html" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="kids family season"><p class="t">12/20（日）<small class="tt">11:15〜12:00</small></p><h3>福島大生のクリスマスコンサート</h3><p class="p">福島県 福島市・こむこむ館 1階わいわいホール</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>要予約</li><li>どなたでも</li></ul>
+<p class="d">福島大学の学生による親しみやすいクリスマスコンサートで、先着250名・自由席。整理券は12/5（土）9:30から1階インフォメーションで1家族4枚まで配布しており、残数は案内に記載なし。同じ日の10:30から「こむこむサンタ」もあります。 料金：無料（要整理券）。</p>
+<a class="go" href="https://www.f-shinkoukousha.or.jp/comcom/events/7732/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="福島" data-city="福島市" data-locality="福島市" data-order="111" data-aud="kids season"><p class="t">12/20（日）<small class="tt">10:30〜11:45</small></p><h3>こむこむサンタ</h3><p class="p">福島県 福島市・こむこむ館</p>
 <ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li><li>小学生以下</li></ul>
 <p class="d">絵を描いてツリーに飾ります。当日10:00から先着約30人に整理券。</p>
 <a class="go" href="https://www.f-shinkoukousha.or.jp/comcom/events/8063/" target="_blank" rel="noopener noreferrer">こむこむ館の案内を見る</a></article>
-<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="1"><p class="t">1/10（日）・1/17（日）13:30〜14:00</p><h3>対州馬のお手入れ見学</h3><p class="p">仙台市太白区・八木山動物公園</p>
+<article data-area="山形" data-city="寒河江市" data-locality="寒河江市" data-order="219" data-aud="family couple season"><p class="t">12/20（日）<small class="tt">時間は案内に記載なし</small></p><h3>SAGAEイルミ イベントデー</h3><p class="p">山形県 寒河江市・最上川ふるさと総合公園</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">SAGAE Illumi Terrace 2026のイベントデーで、クリスマスマーケット、小学生以下限定プレゼント、高所作業車からのイルミネーション観覧など。イルミネーション自体は11/21〜2/28、点灯時間は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=7" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="岩手" data-city="北上市" data-locality="北上市" data-order="326" data-aud="family couple season"><p class="t">12/20（日）<small class="tt">10:00〜15:00</small></p><h3>X&#x27;mas Marche 2026（展勝地）</h3><p class="p">岩手県 北上市・展勝地レストハウス 屋内および駐車場</p>
+<ul class="tags"><li>屋内外</li></ul>
+<p class="d">屋内外で26店（キッチンカー含む）が集まるクリスマスマーケット。10:00から来場プレゼント（先着30名）、10:30からお菓子運びゲームあり。 料金は案内に記載なし。</p>
+<a class="go" href="https://kitakami-kanko.jp/event/xmas-marche-2026/" target="_blank" rel="noopener noreferrer">北上観光コンベンション協会の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="kids family season"><p class="t">12/20（日）<small class="tt">開場10:30・開演11:00（約1時間）</small></p><h3>鈴木翼＆福田翔ファミリーコンサート</h3><p class="p">秋田県 秋田市・秋田県児童会館「みらいあ」（会場名は案内に記載なし）</p>
+<ul class="tags"><li class="in">屋内</li><li>要予約</li></ul>
+<p class="d">あそびうた作家のファミリーコンサートです。前売りはteketの電子チケット、当日は紙チケット。2歳以上は座席券が必要で、満席時は入場できない場合があります。 料金：大人1,500円・子ども500円（18歳以下）。 申込：前売りは12/19（土）17:00まで（当日券あり）。</p>
+<a class="go" href="https://akita-jidoukaikan.com/events/familyconcert-2026/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+</div>
+<div class="grp"><p class="gh">12/21〜12/27<span>11件</span></p>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family season"><p class="t">12/23（水）<small class="tt">11:00〜11:30</small></p><h3>パパサンタコンサート</h3><p class="p">宮城県 仙台市太白区・のびすく長町南 ふれあいひろば（ララガーデン長町5階）</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li></ul>
+<p class="d">パパサンタが歌のクリスマスプレゼントを届けるコンサート。申込不要で直接ひろばへ。 料金は案内に記載なし。</p>
+<a class="go" href="https://nobisuku-sendai.jp/event-nagamachi/p-event.cgi?month=12&amp;year=2026" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 青葉区" data-order="0" data-aud="kids family"><p class="t">12/24（木）〜12/25（金）<small class="tt">15:00〜15:20</small></p><h3>科学館サイエンスショー</h3><p class="p">宮城県 仙台市青葉区・仙台市科学館 3階 チャレンジ・ラボコーナー</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>入館料が必要</li><li>どなたでも</li></ul>
+<p class="d">テーマは「空気であそぼう」。定員を設ける場合があると案内されています。 料金：常設展の入館料が必要（金額は案内に記載なし）。</p>
+<a class="go" href="https://www.kagakukan.sendai-c.ed.jp/event_/15202/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 泉区" data-order="1" data-aud="kids family season"><p class="t">12/24（木）<small class="tt">15:00〜15:40</small></p><h3>冬のスペシャルおはなし会</h3><p class="p">宮城県 仙台市泉区・泉図書館 2階大研修室</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>幼児〜小学生</li></ul>
+<p class="d">絵本の読み聞かせ、紙芝居、パネルシアターなど。定員30人程度・先着、直接会場へ。 料金は案内に記載なし。</p>
+<a class="go" href="https://lib-www.smt.city.sendai.jp/blogs/blog_entries/view/1112/0155b0fdb7ddbc118a86f0002102f5e0?frame_id=1179" target="_blank" rel="noopener noreferrer">仙台市図書館の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family season"><p class="t">12/25（金）<small class="tt">14:00〜14:20</small></p><h3>サル山で焚火をしよう</h3><p class="p">宮城県 仙台市太白区・八木山動物公園フジサキの杜 ニホンザル展示場</p>
+<ul class="tags"><li class="out">屋外</li><li>入園料が必要</li></ul>
+<p class="d">ニホンザルが焚火にあたる様子を見るイベント。雨天時の扱いは案内に記載なし。 料金：参加無料・入園料が必要（金額は案内に記載なし）。</p>
+<a class="go" href="https://www.city.sendai.jp/zoo/event/day/20261225_saruyamatakibi.html" target="_blank" rel="noopener noreferrer">仙台市（八木山動物公園）の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family"><p class="t">12/25（金）<small class="tt">10:30〜11:50、13:30〜14:50（各10分前開場）</small></p><h3>冬休みこども上映会</h3><p class="p">宮城県 仙台市太白区・太白図書館 地下1階視聴覚室</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li></ul>
+<p class="d">世界名作アニメ「ピーターパン」（77分）。各回30人・先着、直接会場へ。 料金は案内に記載なし。</p>
+<a class="go" href="https://lib-www.smt.city.sendai.jp/blogs/blog_entries/view/1108/ceef95bdf076ead13b0b81a79fb4db5c?frame_id=1175" target="_blank" rel="noopener noreferrer">仙台市図書館の案内を見る</a></article>
+<article data-area="福島" data-city="いわき市" data-locality="いわき市" data-order="113" data-aud="couple family season"><p class="t">12/25（金）<small class="tt">17:30〜（開場17:00・約30分）</small></p><h3>ハワイアンズのクリスマス公演</h3><p class="p">福島県 いわき市・スパリゾートハワイアンズ ウォーターパーク・ビーチシアター</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>夕方から</li><li>入場料が必要</li></ul>
+<p class="d">フラガール、タヒチアンダンス、ファイヤーナイフダンスによる一日限りのクリスマスコンサート。全席自由で、入口での待機列は16:00からです。 料金：観覧無料（ハワイアンズ入場料が必要）。</p>
+<a class="go" href="https://www.hawaiians.co.jp/sys/show-event/3" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="青森" data-city="八戸市" data-locality="八戸市" data-order="536" data-aud="kids family"><p class="t">12/25（金）<small class="tt">10:00〜13:00</small></p><h3>こどもはっち 映画上映会</h3><p class="p">青森県 八戸市・八戸ポータルミュージアム はっち 2F シアター2</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>0歳から小学生まで</li></ul>
+<p class="d">冬休み企画の「白マド映画上映会」で、親子で楽しめる映画を上映します。上映作品・予約の要否は案内に記載なし。</p>
+<a class="go" href="https://hacchi.jp/event/" target="_blank" rel="noopener noreferrer">はっちの案内を見る</a></article>
+<article data-area="山形" data-city="上山市" data-locality="上山市" data-order="218" data-aud="family season"><p class="t">12/26（土）<small class="tt">13:00〜15:00（終了予定）</small></p><h3>上山城 正月かざり作り</h3><p class="p">山形県 上山市・上山城郷土資料館</p>
+<ul class="tags"><li class="in">屋内</li><li>要予約</li></ul>
+<p class="d">体験教室「正月かざり＆団扇熊手を作ろう」。円形のしめ縄とうちわの熊手を作り好きな絵を描く。定員10名・予約制（空きがあれば当日可）、対象年齢は案内に記載なし。 料金：入館料＋500円（材料費・保険料）。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=7" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+<article data-area="岩手" data-city="一関市" data-locality="一関市" data-order="324" data-aud="kids family"><p class="t">12/26（土）<small class="tt">14:00〜</small></p><h3>大東図書館 マジックショー</h3><p class="p">岩手県 一関市・大東図書館 1階おはなしのへや</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料</li><li>予約不要</li></ul>
+<p class="d">図書館職員の絵本・紙芝居の読み聞かせと、マジックサークル「ジョーカー」のマジックショー・バルーンアート。終了時刻は案内に記載なし。</p>
+<a class="go" href="https://www.city.ichinoseki.iwate.jp/archive/p20261123102224" target="_blank" rel="noopener noreferrer">一関市の案内を見る</a></article>
+<article data-area="岩手" data-city="盛岡市" data-locality="盛岡市" data-order="327" data-aud="kids family"><p class="t">12/27（日）<small class="tt">13:00〜13:30</small></p><h3>ZOOMO 冬の食事観察（バイソン）</h3><p class="p">岩手県 盛岡市・盛岡市動物公園ZOOMO</p>
+<ul class="tags"><li class="out">屋外</li><li>予約不要</li></ul>
+<p class="d">アメリカバイソンの冬の食事観察。冬期は10:00〜16:00（入園15:30まで）、水・木曜と12/29〜1/3は休園で、土日は動物と仲良くなろう（13:15〜、100円）などもあります。 料金：観察は無料（入園料 大人1,000円・小中学生500円、未就学児は案内に記載なし）。</p>
+<a class="go" href="https://zoomo.co.jp/event/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="秋田" data-city="秋田市" data-locality="秋田市" data-order="431" data-aud="kids family"><p class="t">12/27（日）<small class="tt">13:30〜13:50</small></p><h3>みらいあ ふしぎ☆マジックショー</h3><p class="p">秋田県 秋田市・秋田県児童会館「みらいあ」1階 小舞台</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料あり</li></ul>
+<p class="d">Magic遊児さんたちによるマジックショーです。みらいあは月曜と年末年始（12/29〜1/3）休館で、参加費・対象年齢は案内に記載なし。 料金は案内に記載なし（入館は無料）。</p>
+<a class="go" href="https://akita-jidoukaikan.com/events/%e3%81%b5%e3%81%97%e3%81%8e%e2%98%86%e3%83%9e%e3%82%b8%e3%83%83%e3%82%af%e3%82%b7%e3%83%a7%e3%83%bc/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+</div>
+<div class="grp"><p class="gh">年末年始 12/28〜1/4<span>4件</span></p>
+<article data-area="福島" data-city="いわき市" data-locality="いわき市" data-order="113" data-aud="kids season"><p class="t">12/29（火）〜12/31（木）<small class="tt">11:30〜／15:30〜（各回約30分・開場30分前）</small></p><h3>スーパー戦隊スペシャルショー</h3><p class="p">福島県 いわき市・スパリゾートハワイアンズ ビーチシアター</p>
+<ul class="tags"><li class="in">屋内</li><li class="due">各回開演30分前までWEB予約</li><li>要予約</li><li>入場料が必要</li></ul>
+<p class="d">年末恒例のキャラクターショーで、着席観覧には座席番号のWEB予約（12/4から受付・1申込4席まで）が必要です。2階の一部は自由席。1/1〜1/3はプリキュアのショーがあります。 料金：観覧無料（ハワイアンズ入場券が必要）。</p>
+<a class="go" href="https://www.hawaiians.co.jp/sys/show-event/48" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="秋田" data-city="男鹿市" data-locality="男鹿市" data-order="430" data-aud="kids family season"><p class="t">12/30（水）〜1/3（日）<small class="tt">なまはげダイバー 各日14:00〜（10分程度）</small></p><h3>GAOのお正月2027</h3><p class="p">秋田県 男鹿市・男鹿水族館GAO</p>
+<ul class="tags"><li class="in">屋内</li><li class="free">無料あり</li><li>予約不要</li></ul>
+<p class="d">大水槽になまはげダイバーが登場。1/1〜1/3は3階で巨大カルタ大会（10:50・12:00・14:20、各回10名、定員になり次第締切）と書初め体験（10:00〜15:00）、1/1は10:00から福袋販売があります。 料金：入館料 大人1,300円・小中学生500円・幼児（未就学児）無料。</p>
+<a class="go" href="https://www.gao-aqua.jp/event/53427.html" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="山形" data-city="米沢市" data-locality="米沢市" data-order="222" data-aud="season"><p class="t">1/1（金）〜1/3（日）<small class="tt">時間は案内に記載なし</small></p><h3>天元台 新春お楽しみイベント</h3><p class="p">山形県 米沢市・天元台高原スキー場</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">1/1福引き、1/2もち振る舞い、1/3玉こんにゃく振る舞い（各日数量限定）。12/31は年越しカウントダウンと初詣、ゴンドラ・リフト料金や時間は案内に記載なし。</p>
+<a class="go" href="https://www.winter.tengendai.jp/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family season"><p class="t">1/2（土）〜1/3（日）<small class="tt">10:00〜16:00（最終入園15:00）</small></p><h3>八木山 正月開園</h3><p class="p">宮城県 仙台市太白区・八木山動物公園フジサキの杜</p>
+<ul class="tags"><li class="out">屋外</li><li>入園料が必要</li></ul>
+<p class="d">正月開園のイベント。個別の内容は当日入口で掲示と案内され、天候や動物の体調で中止・変更の場合あり。 料金：入園料が必要（通常 一般480円・小中学生以下120円。市営バス・地下鉄の一日乗車券提示で一般380円・小中学生以下90円）。</p>
+<a class="go" href="https://www.city.sendai.jp/zoo/event/day/2027_syougatsukaien.html" target="_blank" rel="noopener noreferrer">仙台市（八木山動物公園）の案内を見る</a></article>
+</div>
+<div class="grp"><p class="gh">1/5〜1/11<span>6件</span></p>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 青葉区" data-order="0" data-aud="kids family"><p class="t">1/6（水）<small class="tt">11:45〜15:00（所要10分程度）</small></p><h3>消しブロで生きもの</h3><p class="p">宮城県 仙台市青葉区・仙台市科学館 3階 チャレンジ・ラボコーナー</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li><li>入館料が必要</li></ul>
+<p class="d">企画展「杜の都のけものたち」関連イベント。定員なし・期間中随時受付と案内されています。 料金：常設展の入館料が必要（金額は案内に記載なし）。</p>
+<a class="go" href="https://www.kagakukan.sendai-c.ed.jp/event_/16646/" target="_blank" rel="noopener noreferrer">施設の案内を見る</a></article>
+<article data-area="岩手" data-city="盛岡市" data-locality="盛岡市" data-order="327" data-aud="kids family"><p class="t">1/6（水）〜1/11（月・祝）<small class="tt">9:30〜11:00／13:30〜15:00（受付時間内）</small></p><h3>遺跡の学び館 冬休み古代体験</h3><p class="p">岩手県 盛岡市・遺跡の学び館 体験学習室・研修室</p>
+<ul class="tags"><li class="in">屋内</li><li>予約不要</li></ul>
+<p class="d">古代風ストラップ・お守りネックレス・土偶マグネット作りなどから1人2種類まで選べ、1/9〜11は土器マグネットも。事前予約は受け付けず当日先着順、未就学児の入館料は案内に記載なし。 料金：体験1個150円（火おこし1組50円）＋入館料 大人300円・高校生200円・小中学生100円。</p>
+<a class="go" href="https://www.city.morioka.iwate.jp/kanko_sports_bunka/geijutsu/events/1040035/1061103.html" target="_blank" rel="noopener noreferrer">盛岡市の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family"><p class="t">1/9（土）<small class="tt">13:30〜14:00</small></p><h3>どうぶつおはなしかい（1月）</h3><p class="p">宮城県 仙台市太白区・八木山動物公園フジサキの杜 ビジターセンター</p>
+<ul class="tags"><li class="in">屋内</li><li>入園料が必要</li></ul>
+<p class="d">動物のおはなし会。定員は案内に記載なし。 料金：参加無料・入園料が必要（金額は案内に記載なし）。</p>
+<a class="go" href="https://www.city.sendai.jp/zoo/event/day/20270109_ohanashiyama.html" target="_blank" rel="noopener noreferrer">仙台市（八木山動物公園）の案内を見る</a></article>
+<article data-area="宮城" data-city="仙台市" data-locality="仙台市 太白区" data-order="3" data-aud="kids family"><p class="t">1/10（日）・1/17（日）<small class="tt">13:30〜14:00</small></p><h3>対州馬のお手入れ見学</h3><p class="p">宮城県 仙台市太白区・八木山動物公園</p>
 <ul class="tags"><li class="due">12/17（木）締切・抽選</li><li class="free">参加無料</li></ul>
-<p class="d">入園は大人480円、未就学児無料。最低年齢、ベビーカー可否、屋内外は案内に記載なし。</p>
+<p class="d">定員20人、電子申請。入園は大人480円、未就学児無料。最低年齢、ベビーカー可否、屋内外は案内に記載なし。</p>
 <a class="go" href="https://www.city.sendai.jp/zoo/event/202701_uragawa.html" target="_blank" rel="noopener noreferrer">動物公園の案内を見る</a></article>
+<article data-area="福島" data-city="会津若松市" data-locality="会津若松市" data-order="115" data-aud="family couple season"><p class="t">1/10（日）<small class="tt">8:00〜20:00</small></p><h3>会津の十日市</h3><p class="p">福島県 会津若松市・神明通り・大町通り・市役所通り</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">約400の露店が並ぶ新春の初市で、起き上がり小法師などの縁起物が並びます。JR会津若松駅から徒歩約15分で、駐車場は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www.aizukanko.com/event/115" target="_blank" rel="noopener noreferrer">会津若松観光ナビの案内を見る</a></article>
+<article data-area="山形" data-city="寒河江市" data-locality="寒河江市" data-order="219" data-aud="couple season family"><p class="t">1/10（日）<small class="tt">時間は案内に記載なし</small></p><h3>冬花火 Snowlight Symphony</h3><p class="p">山形県 寒河江市・最上川ふるさと総合公園</p>
+<ul class="tags"><li class="out">屋外</li></ul>
+<p class="d">SAGAE Illumi Terrace 2026イベントデーで、約20分の冬花火とイルミネーションの共演。春恋マルシェなども開催、打ち上げ時刻は案内に記載なし。 料金は案内に記載なし。</p>
+<a class="go" href="https://www200.pref.yamagata.jp/documents/3470/ibekare261201.pdf#page=9" target="_blank" rel="noopener noreferrer">山形県の案内を見る</a></article>
+</div>
 </section>
 </main>
-<footer class="w">時間・空き状況は変わることがあります。出かける前・申し込む前に、各イベントの公式案内を確認してください。</footer>
+<footer class="w">時間・空き状況は変わることがあります。出かける前・申し込む前に、各イベントの公式案内を確認してください。「案内に記載なし」は、公式の案内に書かれていなかった項目です。</footer>
 <script>
 (() => {
-  const filters = document.getElementById('filters');
-  const locality = document.getElementById('locality');
-  const localRow = document.getElementById('local-row');
-  const status = document.getElementById('filter-status');
-  const areaButtons = [...filters.querySelectorAll('#area button')];
-  const conditionButtons = [...filters.querySelectorAll('#cond button')];
+  const LIMIT = 6;
+  const $ = id => document.getElementById(id);
+  const filters = $('filters'), locality = $('locality'), localRow = $('local-row'), status = $('filter-status');
   const nav = document.querySelector('nav');
   const links = [...nav.querySelectorAll('a')];
+  const flagsOf = card => {
+    const tags = [...card.querySelectorAll('.tags li')];
+    return {
+      in: tags.some(t => t.classList.contains('in') && t.textContent.trim() === '屋内'),
+      free: tags.some(t => t.classList.contains('free')),
+      noresv: tags.some(t => /^(予約不要|申込不要)$/.test(t.textContent.trim()))
+    };
+  };
   const sections = [...document.querySelectorAll('main section')].map(section => ({
     section,
     count: section.id === 'later' ? null : section.querySelector('h2 span'),
-    link: links.find(link => link.getAttribute('href') === '#' + section.id),
-    cards: [...section.querySelectorAll('article')].map(card => {
-      const tags = [...card.querySelectorAll('.tags li')];
-      return {card, ...card.dataset, flags: {
-        in: tags.some(tag => tag.classList.contains('in') && tag.textContent.trim() === '屋内'),
-        free: tags.some(tag => tag.classList.contains('free')),
-        noresv: tags.some(tag => /^(予約不要|申込不要)$/.test(tag.textContent.trim()))
-      }};
+    link: links.find(l => l.getAttribute('href') === '#' + section.id),
+    groups: [...section.querySelectorAll('.grp')].map(grp => {
+      const more = document.createElement('button');
+      more.type = 'button'; more.className = 'more'; more.hidden = true;
+      grp.append(more);
+      const g = {grp, more, head: grp.querySelector('.gh span'), open: false,
+        cards: [...grp.querySelectorAll('article')].map(card => ({card, ...card.dataset, aud: (card.dataset.aud || '').split(' '), flags: flagsOf(card)}))};
+      more.addEventListener('click', () => { g.open = true; apply(); });
+      return g;
     })
   }));
-  let prefecture = '';
+  const all = sections.flatMap(s => s.groups.flatMap(g => g.cards));
+  let aud = '', prefecture = '';
   const conditions = new Set();
   function refreshLocalities() {
     locality.replaceChildren(new Option('すべての市町村・区', ''));
-    const items = sections.flatMap(entry => entry.cards).filter(item => item.area === prefecture);
-    const names = new Map(items.map(item => [item.locality, Number(item.order)]));
-    if (items.some(item => item.city === '仙台市')) locality.add(new Option('仙台市（全区）', 'city:仙台市'));
-    const namesInOrder = [...names].sort((a,b) => a[1] - b[1] || a[0].localeCompare(b[0], 'ja'));
-    namesInOrder.forEach(([name]) => locality.add(new Option(name, 'local:' + name)));
+    const items = all.filter(i => i.area === prefecture);
+    const names = new Map(items.map(i => [i.locality, Number(i.order)]));
+    if (items.some(i => i.city === '仙台市')) locality.add(new Option('仙台市（全区）', 'city:仙台市'));
+    [...names].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0], 'ja')).forEach(([n]) => locality.add(new Option(n, 'local:' + n)));
     locality.value = '';
     localRow.hidden = !prefecture || !items.length;
   }
   function apply() {
-    const selected = locality.value;
+    const sel = locality.value;
     let total = 0;
-    for (const {section, count, link, cards} of sections) {
-      let shown = 0;
-      for (const item of cards) {
-        const ok = (!prefecture || item.area === prefecture)
-          && (!selected || selected === 'city:' + item.city || selected === 'local:' + item.locality)
-          && [...conditions].every(key => item.flags[key]);
-        item.card.hidden = !ok;
-        if (ok) shown++;
+    for (const s of sections) {
+      let shownInSection = 0;
+      for (const g of s.groups) {
+        const ok = g.cards.filter(i => (!aud || i.aud.includes(aud))
+          && (!prefecture || i.area === prefecture)
+          && (!sel || sel === 'city:' + i.city || sel === 'local:' + i.locality)
+          && [...conditions].every(k => i.flags[k]));
+        const cut = !g.open && ok.length > LIMIT + 1 ? LIMIT : ok.length;
+        for (const i of g.cards) i.card.hidden = true;
+        ok.forEach((i, n) => { i.card.hidden = n >= cut; });
+        g.more.hidden = cut >= ok.length;
+        g.more.textContent = 'あと' + (ok.length - cut) + '件を見る';
+        g.grp.hidden = ok.length === 0;
+        if (g.head) g.head.textContent = ok.length + '件';
+        shownInSection += ok.length;
       }
-      section.hidden = shown === 0;
-      if (count) count.textContent = shown + '件';
-      if (link) link.hidden = shown === 0;
-      total += shown;
+      s.section.hidden = shownInSection === 0;
+      if (s.count) s.count.textContent = shownInSection + '件';
+      if (s.link) s.link.hidden = shownInSection === 0;
+      total += shownInSection;
     }
     nav.hidden = total === 0;
-    status.textContent = total ? total + '件を表示' : '条件に合うイベントがありません。しぼりこみを外してみてください。';
+    status.textContent = total ? total + '件が見つかりました' : '条件に合うイベントがありません。しぼりこみを外してみてください。';
   }
-  for (const button of areaButtons) button.addEventListener('click', () => {
-    if (prefecture !== button.dataset.v) {
-      prefecture = button.dataset.v;
-      refreshLocalities();
-    }
-    areaButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    apply();
-  });
+  const single = (id, set) => {
+    const buttons = [...$(id).querySelectorAll('button')];
+    for (const b of buttons) b.addEventListener('click', () => {
+      set(b.dataset.v);
+      buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    });
+  };
+  single('aud', v => { aud = v; });
+  single('area', v => { if (prefecture !== v) { prefecture = v; refreshLocalities(); } });
   locality.addEventListener('change', apply);
-  for (const button of conditionButtons) button.addEventListener('click', () => {
-    const key = button.dataset.v;
-    if (conditions.has(key)) conditions.delete(key); else conditions.add(key);
-    button.setAttribute('aria-pressed', String(conditions.has(key)));
+  for (const b of $('cond').querySelectorAll('button')) b.addEventListener('click', () => {
+    const k = b.dataset.v;
+    conditions.has(k) ? conditions.delete(k) : conditions.add(k);
+    b.setAttribute('aria-pressed', String(conditions.has(k)));
     apply();
   });
   refreshLocalities();
@@ -244,4 +625,3 @@ nav a[href="#nagamax"]{background:var(--warnink);color:light-dark(#fff,#1d1712)}
 </script>
 </body>
 </html>
-
