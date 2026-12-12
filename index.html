@@ -82,6 +82,17 @@ nav a[href="#long"]{background:var(--long)}
 .more:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #filter-status{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink)}
 .date b{font-weight:900}
+
+.fbar{margin-top:8px}
+#ftoggle{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;text-align:left;box-shadow:0 1px 3px rgba(60,30,10,.12);cursor:pointer}
+#ftoggle b{flex:none;font-weight:900}
+#ftoggle span{flex:1;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ftoggle::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+#ftoggle[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+#ftoggle:focus-visible,.fclose:focus-visible,.totop:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.filters.float{position:fixed;left:0;right:0;z-index:6;max-height:calc(100dvh - var(--navh,120px) - 12px);overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:14px max(16px,calc((100% - 688px)/2)) 12px;box-shadow:0 14px 24px rgba(60,30,10,.18)}
+.fclose{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;margin:6px 0 2px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:7;min-width:56px;min-height:56px;padding:0 14px;border:0;border-radius:999px;background:var(--hero);color:#fff;font:inherit;font-weight:900;font-size:14px;box-shadow:0 4px 14px rgba(60,30,10,.25);cursor:pointer}
 </style>
 </head>
 <body>
@@ -97,7 +108,8 @@ nav a[href="#long"]{background:var(--long)}
 <svg viewBox="0 0 260 120" aria-hidden="true"><circle cx="200" cy="34" r="22" fill="#ffd24a"/><path d="M0 120 C40 70 90 70 130 96 C170 66 220 64 260 92 V120Z" fill="#ffb08f"/><path d="M60 120 C100 88 150 90 190 108 C215 96 240 96 260 104 V120Z" fill="#ffe1d3"/></svg>
 </header>
 
-<nav aria-label="日程で探す"><div class="w"><a href="#nagamax">特集</a><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#long">期間中</a><a href="#later">来週以降</a></div></nav>
+<nav aria-label="日程で探す"><div class="w links"><a href="#nagamax">特集</a><a href="#sat">土 12</a><a href="#sun">日 13</a><a href="#long">期間中</a><a href="#later">来週以降</a></div>
+<div class="w fbar" id="fbar" hidden><button type="button" id="ftoggle" aria-expanded="false" aria-controls="filters"><b>しぼりこみ</b><span id="fsum"></span></button></div></nav>
 
 <main class="w">
 <div class="filters" id="filters" hidden>
@@ -106,7 +118,10 @@ nav a[href="#long"]{background:var(--long)}
 <div class="local-row" id="local-row" hidden><label for="locality">市町村・区</label><select id="locality"></select></div>
 <p id="cond-label">条件（選んだものをすべて満たす）</p><div class="row" id="cond" role="group" aria-labelledby="cond-label"><button type="button" aria-pressed="false" data-v="in">屋内</button><button type="button" aria-pressed="false" data-v="free">無料あり</button><button type="button" aria-pressed="false" data-v="noresv">予約不要</button></div>
 <p id="filter-status" role="status"></p>
+<button type="button" class="fclose" id="fclose" hidden>結果を見る</button>
 </div>
+<div id="fspace" hidden></div>
+<div id="fend" aria-hidden="true"></div>
 <section id="nagamax" aria-labelledby="nagamax-title">
 <h2 id="nagamax-title">ナガマックス特集<span>3件</span></h2>
 <p class="feature-intro">長町のご当地ヒーローに会える3つの予定。親子体操は申込締切が先に来ます。</p>
@@ -534,6 +549,7 @@ nav a[href="#long"]{background:var(--long)}
 </section>
 </main>
 <footer class="w">時間・空き状況は変わることがあります。出かける前・申し込む前に、各イベントの公式案内を確認してください。「案内に記載なし」は、公式の案内に書かれていなかった項目です。</footer>
+<button type="button" class="totop" id="totop" aria-label="ページのいちばん上に戻る" hidden>トップへ</button>
 <script>
 (() => {
   const LIMIT = 6;
@@ -541,6 +557,7 @@ nav a[href="#long"]{background:var(--long)}
   const filters = $('filters'), locality = $('locality'), localRow = $('local-row'), status = $('filter-status');
   const nav = document.querySelector('nav');
   const links = [...nav.querySelectorAll('a')];
+  const linksRow = nav.querySelector('.links');
   const flagsOf = card => {
     const tags = [...card.querySelectorAll('.tags li')];
     return {
@@ -599,7 +616,8 @@ nav a[href="#long"]{background:var(--long)}
       if (s.link) s.link.hidden = shownInSection === 0;
       total += shownInSection;
     }
-    nav.hidden = total === 0;
+    linksRow.hidden = total === 0;
+    summarize(total);
     status.textContent = total ? total + '件が見つかりました' : '条件に合うイベントがありません。しぼりこみを外してみてください。';
   }
   const single = (id, set) => {
@@ -619,9 +637,56 @@ nav a[href="#long"]{background:var(--long)}
     b.setAttribute('aria-pressed', String(conditions.has(k)));
     apply();
   });
+  // compact filter bar shown after the filters scroll out of view
+  const fbar = $('fbar'), ftoggle = $('ftoggle'), fsum = $('fsum'), fclose = $('fclose'), fspace = $('fspace'), totop = $('totop');
+  const label = (id, v) => { const b = $(id).querySelector('[aria-pressed="true"]'); return b && b.dataset.v ? b.textContent : ''; };
+  function summarize(total) {
+    const parts = [label('aud'), label('area'), locality.value ? locality.selectedOptions[0].textContent : '',
+      ...[...$('cond').querySelectorAll('[aria-pressed="true"]')].map(b => b.textContent)].filter(Boolean);
+    fsum.textContent = (parts.length ? parts.join('・') : 'すべて') + '　' + total + '件';
+    fclose.textContent = total ? total + '件を見る' : '閉じる';
+  }
+  const setPad = () => {
+    const h = nav.offsetHeight;
+    document.documentElement.style.scrollPaddingTop = (h + 8) + 'px';
+    document.documentElement.style.setProperty('--navh', h + 'px');
+    filters.style.top = h + 'px';
+  };
+  let floating = false;
+  function openFloat() {
+    fspace.style.height = filters.offsetHeight + 'px'; fspace.hidden = false;
+    filters.classList.add('float'); fclose.hidden = false; floating = true;
+    ftoggle.setAttribute('aria-expanded', 'true'); setPad();
+  }
+  function closeFloat(jump) {
+    filters.classList.remove('float'); fclose.hidden = true; fspace.hidden = true; floating = false;
+    ftoggle.setAttribute('aria-expanded', 'false');
+    if (jump) {
+      const first = sections.find(s => !s.section.hidden);
+      (first ? first.section : $('none') || filters).scrollIntoView({block: 'start'});
+    }
+  }
+  ftoggle.addEventListener('click', () => floating ? closeFloat(false) : openFloat());
+  fclose.addEventListener('click', () => closeFloat(true));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && floating) { closeFloat(false); ftoggle.focus(); } });
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(([en]) => {
+    const past = !en.isIntersecting && en.boundingClientRect.top < 0;
+    if (!past && floating) closeFloat(false);
+    fbar.hidden = !past; setPad();
+  });
+  if (io) io.observe($('fend'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const onScroll = () => { totop.hidden = scrollY < 600; };
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', setPad);
+  totop.addEventListener('click', () => {
+    if (floating) closeFloat(false);
+    scrollTo({top: 0, behavior: reduce.matches ? 'auto' : 'smooth'});
+  });
   refreshLocalities();
   apply();
   filters.hidden = false;
+  onScroll(); setPad();
 })();
 </script>
 </body>
